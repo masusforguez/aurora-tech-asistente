@@ -139,7 +139,7 @@ Decisiones reservadas explícitamente a personas:
 ```mermaid
 flowchart LR
     U[Empleado] --> UI[Interfaz Gradio]
-    UI --> A[DeepAgent<br/>gpt-4o-mini vía OpenRouter]
+    UI --> A[DeepAgent<br/>Nemotron 3 Ultra free vía OpenRouter]
 
     A -->|buscar_documentos| R[RAG BM25<br/>data/docs]
     A -->|listar_documentos| R
@@ -369,16 +369,14 @@ prompt y se ampliaría el corpus.
 
 ## 7. Despliegue
 
-1. Crear un **Space** en Hugging Face con SDK Gradio.
-2. Subir el repositorio (o conectarlo a GitHub). El `README.md` incluye el frontmatter
-   `sdk: gradio`, `app_file: app.py`.
-3. Configurar en *Settings → Variables and secrets*:
-   - `OPENROUTER_API_KEY`
-   - `LANGFUSE_PUBLIC_KEY`
-   - `LANGFUSE_SECRET_KEY`
-   - `LANGFUSE_BASE_URL`
-4. El Space instala `requirements.txt` y arranca `app.py`.
-5. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace del Space y de las
+1. Crear un token **Write** en Hugging Face y guardarlo en `.hf_token`.
+2. Ejecutar `python scripts/deploy_hf.py`. El script crea el Space público, configura
+   los secrets y variables (`OPENROUTER_API_KEY`, modelo, claves de Langfuse), sube el
+   proyecto y genera el `README.md` del Space con el frontmatter `sdk: gradio`,
+   `app_file: app.py`. El README de GitHub se mantiene limpio.
+3. El Space instala `requirements.txt` y arranca `app.py`; el script espera al build y
+   muestra la URL.
+4. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace del Space y de las
    trazas.
 
 > Limitación de la demo: `MemorySaver` guarda los hilos en memoria y el sistema de

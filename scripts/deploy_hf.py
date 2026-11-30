@@ -28,6 +28,20 @@ load_dotenv(ROOT / ".env")
 
 SPACE_NAME = os.getenv("HF_SPACE_NAME", "aurora-tech-asistente")
 
+SPACE_FRONTMATTER = """---
+title: Aurora Tech Assistant
+emoji: 🤖
+colorFrom: indigo
+colorTo: blue
+sdk: gradio
+sdk_version: 6.32.0
+python_version: "3.12"
+app_file: app.py
+pinned: false
+---
+
+"""
+
 SECRET_KEYS = [
     "OPENROUTER_API_KEY",
     "LANGFUSE_PUBLIC_KEY",
@@ -44,6 +58,7 @@ VARIABLE_KEYS = [
 IGNORE_PATTERNS = [
     ".git/**",
     ".gitignore",
+    "README.md",
     ".venv/**",
     "__pycache__/**",
     "**/__pycache__/**",
@@ -145,6 +160,16 @@ def main() -> int:
         commit_message="Desplegar asistente interno de Aurora Tech",
     )
     print("Archivos subidos.")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    api.upload_file(
+        path_or_fileobj=(SPACE_FRONTMATTER + readme).encode("utf-8"),
+        path_in_repo="README.md",
+        repo_id=repo_id,
+        repo_type="space",
+        commit_message="Configurar metadatos del Space",
+    )
+    print("README del Space generado con el frontmatter de Hugging Face.")
 
     url = f"https://huggingface.co/spaces/{repo_id}"
     print(f"Space: {url}")

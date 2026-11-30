@@ -1,24 +1,12 @@
----
-title: Aurora Tech Assistant
-emoji: 🤖
-colorFrom: indigo
-colorTo: blue
-sdk: gradio
-sdk_version: 6.32.0
-python_version: "3.12"
-app_file: app.py
-pinned: false
----
-
 # Proyecto 1 — Un asistente para una empresa
 
 Asistente interno de **Aurora Tech** (empresa ficticia de consultoría tecnológica) que
 resuelve dudas de RRHH e IT con la documentación interna de la empresa y prepara
 acciones administrativas reales con **aprobación humana**.
 
-Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo
-`openai/gpt-4o-mini` vía **OpenRouter**, trazas en **Langfuse** e interfaz en **Gradio**
-(lista para un Space de Hugging Face).
+Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
+`nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** e
+interfaz en **Gradio** (lista para un Space de Hugging Face).
 
 ## Qué hace
 
@@ -133,11 +121,17 @@ en `docs/MEMORIA.md` (§6.4).
 
 ## Despliegue en Hugging Face Spaces
 
-1. Crea un Space con SDK **Gradio**.
-2. Sube este repositorio (o conecta el repo de GitHub).
-3. En *Settings → Variables and secrets*, añade `OPENROUTER_API_KEY` y las claves de
-   Langfuse como **secrets**.
-4. El Space arranca con `app.py` y el frontmatter de este README.
+El script `scripts/deploy_hf.py` automatiza el despliegue:
+
+1. Crea un token **Write** en Hugging Face y guárdalo en `.hf_token`.
+2. Ejecuta `python scripts/deploy_hf.py`.
+3. El script crea el Space público, configura los secrets de OpenRouter y Langfuse,
+   sube el proyecto y genera el `README.md` del Space con el frontmatter necesario
+   (el README de GitHub se mantiene limpio).
+4. Espera a que termine el build y muestra la URL.
+
+También puedes crear el Space a mano, pero entonces tendrás que añadir el frontmatter
+de Hugging Face al README del Space.
 
 > `MemorySaver` guarda las conversaciones en memoria del proceso. Al reiniciar el Space
 > se pierden los hilos abiertos; los registros de `data/` también son efímeros salvo que
