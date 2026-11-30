@@ -374,6 +374,10 @@ gratuita: la API responde `402 Payment Required` y exige una suscripción PRO. P
 demo pública se despliega en **Streamlit Community Cloud**, que es gratuito y admite
 Streamlit como interfaz (la rúbrica acepta Gradio, Streamlit o similar).
 
+El diseño inicial incluía una interfaz Gradio y un Space de Hugging Face; se conservan
+`app.py` y `scripts/deploy_hf.py` para quien tenga PRO. La demo entregada usa
+`streamlit_app.py` en Streamlit Community Cloud.
+
 1. Repositorio público en GitHub: `masusforguez/aurora-tech-asistente`.
 2. En https://share.streamlit.io, **New app** → repositorio, rama `main`, archivo
    `streamlit_app.py`, Python 3.12.

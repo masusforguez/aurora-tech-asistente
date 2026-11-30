@@ -6,7 +6,14 @@ acciones administrativas reales con **aprobación humana**.
 
 Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
 `nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** e
-interfaces en **Gradio** y **Streamlit** (desplegable en Streamlit Community Cloud).
+interfaces en **Gradio** y **Streamlit**.
+
+> **Sobre el despliegue:** el proyecto se diseñó también para un Space de Hugging Face e
+> incluye `app.py` (Gradio) y `scripts/deploy_hf.py`. Sin embargo, Hugging Face exige
+> ahora el plan **PRO** para alojar Spaces de Gradio/Docker en CPU gratuita (la API
+> devuelve `402 Payment Required`). Como la entrega debe poder probarse sin pagar, la
+> demo pública usa la alternativa gratuita: **Streamlit Community Cloud** con
+> `streamlit_app.py`. La rúbrica acepta Gradio, Streamlit o similar.
 
 ## Qué hace
 
@@ -129,7 +136,7 @@ panel de trazas muestra el resumen local.
 La validación en vivo con las seis peticiones y los `trace_id` obtenidos está documentada
 en `docs/MEMORIA.md` (§6.4).
 
-## Despliegue en Streamlit Community Cloud (gratuito)
+## Despliegue elegido: Streamlit Community Cloud (gratuito)
 
 Hugging Face exige ahora una suscripción **PRO** para alojar Spaces de Gradio/Docker en
 CPU gratuita (la API devuelve `402 Payment Required`). Por eso la demo pública usa
@@ -153,7 +160,7 @@ Streamlit Community Cloud, que es gratuito y acepta Streamlit como interfaz.
 Streamlit Cloud instala `requirements.txt` y ejecuta `streamlit_app.py`. La app copia los
 secrets a variables de entorno antes de cargar `agent/config.py`.
 
-## Despliegue en Hugging Face Spaces (requiere PRO)
+## Alternativa: Hugging Face Spaces (requiere PRO)
 
 > La cuenta gratuita de Hugging Face ya no permite crear Spaces de Gradio o Docker en
 > CPU gratuita; la API responde `402`. El script sigue disponible para cuentas con PRO.

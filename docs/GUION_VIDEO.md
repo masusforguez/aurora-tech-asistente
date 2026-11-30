@@ -167,8 +167,9 @@ Langfuse se activa añadiendo las claves al `.env`.
 **Pantalla:** README o diagrama de arquitectura de `docs/MEMORIA.md`.
 
 **Narración:** «El repositorio incluye la memoria con el uso del PLN, la arquitectura
-Mermaid, los límites y las trazas. El agente está desplegado en Streamlit Community Cloud
-y las trazas públicas están en Langfuse. Gracias.»
+Mermaid, los límites y las trazas. Hugging Face exigía el plan PRO para Spaces de Gradio,
+así que la demo está desplegada en Streamlit Community Cloud, la alternativa gratuita, y
+las trazas públicas están en Langfuse. Gracias.»
 
 ---
 
