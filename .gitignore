@@ -1,0 +1,32 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+
+# Herramientas del asistente (no forma parte del proyecto)
+.commandcode/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.log
+.github_token
+.hf_token
+
+# Artefactos generados por el agente
+data/registro/*.jsonl
+data/salidas/borradores/*
+data/trazas/*.jsonl
+!data/registro/.gitkeep
+!data/salidas/borradores/.gitkeep
+!data/trazas/.gitkeep
+
+# Sistema
+.DS_Store
+Thumbs.db
