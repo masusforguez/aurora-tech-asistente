@@ -1,7 +1,8 @@
-"""Borra los registros y borradores generados por las demos.
+"""Borra los registros, borradores y trazas locales generados por las demos.
 
-No elimina las trazas locales ni los documentos internos. Úsalo antes de grabar el
-vídeo para que los identificadores empiecen de nuevo en 0001.
+No elimina las trazas de Langfuse ni los documentos internos. Úsalo antes de grabar
+el vídeo para que los identificadores empiecen de nuevo en 0001 y la pestaña de
+trazas no muestre turnos antiguos.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ def main() -> int:
     for folder, pattern in (
         (config.REGISTRY_DIR, "*.jsonl"),
         (config.DRAFTS_DIR, "*.md"),
+        (config.TRACES_DIR, "*.jsonl"),
     ):
         for path in sorted(folder.glob(pattern)):
             path.unlink()
@@ -34,8 +36,8 @@ def main() -> int:
         for item in deleted:
             print(f" - {item}")
     else:
-        print("No había registros ni borradores que borrar.")
-    print("Las trazas locales de data/trazas/ se conservan.")
+        print("No había registros, borradores ni trazas que borrar.")
+    print("Las trazas de Langfuse no se tocan.")
     return 0
 
 

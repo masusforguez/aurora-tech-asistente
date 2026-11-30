@@ -354,8 +354,8 @@ Resultados y trazas generadas (proyecto de Langfuse del autor):
 La URL de cada traza es
 `https://cloud.langfuse.com/project/cmx3o0e3o01o9ad0gtip3z4pa/traces/<trace_id>`.
 Para la entrega hay que pulsar **Share** en cada traza y usar el enlace público.
-`python scripts/reset_demo.py` limpia los registros y borradores generados sin tocar las
-trazas.
+`python scripts/reset_demo.py` limpia los registros, borradores y trazas locales; las
+trazas de Langfuse no se tocan.
 
 ### 6.5 Mejora a partir de trazas
 
