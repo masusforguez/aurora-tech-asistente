@@ -18,6 +18,7 @@ __pycache__/
 *.log
 .github_token
 .hf_token
+.streamlit/secrets.toml
 
 # Artefactos generados por el agente
 data/registro/*.jsonl

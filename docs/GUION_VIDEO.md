@@ -34,7 +34,8 @@
 > 120 personas. Resuelve dudas de RRHH e IT con la documentación de la empresa y prepara
 > solicitudes, incidencias y correos, pero ninguna acción se ejecuta sin aprobación humana.»
 
-**Qué se ve:** cabecera de la interfaz, panel derecho con empleado y pestañas.
+**Qué se ve:** cabecera de la interfaz y barra lateral con empleado, acciones pendientes y
+trazas.
 
 ---
 
@@ -76,9 +77,9 @@ Quiero pedir vacaciones del 20 al 31 de julio.
 3. Se pulsa **Aprobar todo**.
 4. El agente responde con un identificador `SOL-2026-0001` y la ruta del borrador.
 
-**Qué enseñar:** la tabla de **Acciones pendientes** antes y después de aprobar; el fichero
-`data/salidas/borradores/SOL-2026-0001.md`; la línea nueva en
-`data/registro/solicitudes.jsonl`.
+**Qué enseñar:** el panel de **Acciones pendientes** (barra lateral en Streamlit) antes y
+después de aprobar; el fichero `data/salidas/borradores/SOL-2026-0001.md`; la línea nueva
+en `data/registro/solicitudes.jsonl`.
 
 **Narración:** «El agente no ha escrito nada todavía. La aprobación es una interrupción de
 LangGraph; solo al aprobar se ejecuta la herramienta.»
@@ -143,7 +144,7 @@ lo envíe desde su correo. Esta es la frontera entre asistir y actuar.»
 
 ## Escena 7 — Trazas en Langfuse (2:30–2:50)
 
-**Pantalla:** pestaña **Trazas** de la interfaz y luego Langfuse.
+**Pantalla:** expander **Trazas recientes** de la barra lateral y luego Langfuse.
 
 **Qué enseñar:**
 
@@ -166,15 +167,16 @@ Langfuse se activa añadiendo las claves al `.env`.
 **Pantalla:** README o diagrama de arquitectura de `docs/MEMORIA.md`.
 
 **Narración:** «El repositorio incluye la memoria con el uso del PLN, la arquitectura
-Mermaid, los límites y las trazas. El agente está desplegado en Hugging Face Spaces y las
-trazas públicas están en Langfuse. Gracias.»
+Mermaid, los límites y las trazas. El agente está desplegado en Streamlit Community Cloud
+y las trazas públicas están en Langfuse. Gracias.»
 
 ---
 
 ## Checklist de entrega
 
 - [ ] Repositorio con `README.md`, `docs/MEMORIA.md` y código.
-- [ ] Space de Hugging Face funcionando (secrets configurados).
+- [ ] App de Streamlit Community Cloud funcionando (secrets configurados), o Space de
+      Hugging Face con PRO.
 - [ ] Vídeo de 3 minutos con las escenas anteriores.
 - [ ] Enlaces públicos a 3–5 trazas de Langfuse (una consulta, una aprobación, un rechazo,
       una incidencia y un borrador).

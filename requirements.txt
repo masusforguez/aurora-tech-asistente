@@ -4,4 +4,5 @@ langchain-core>=0.3
 langchain-openai>=0.3
 langfuse>=3.0
 gradio>=5.0
+streamlit>=1.40
 python-dotenv>=1.0

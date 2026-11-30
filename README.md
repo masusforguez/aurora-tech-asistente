@@ -6,7 +6,7 @@ acciones administrativas reales con **aprobación humana**.
 
 Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
 `nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** e
-interfaz en **Gradio** (lista para un Space de Hugging Face).
+interfaces en **Gradio** y **Streamlit** (desplegable en Streamlit Community Cloud).
 
 ## Qué hace
 
@@ -57,7 +57,8 @@ Verifica el entorno y arranca:
 
 ```bash
 python scripts/check_setup.py
-python app.py            # http://localhost:7860
+python app.py                    # Interfaz Gradio: http://localhost:7860
+streamlit run streamlit_app.py   # Interfaz Streamlit: http://localhost:8501
 ```
 
 Demo por terminal (útil para el vídeo):
@@ -80,23 +81,32 @@ pytest -q
 
 ## Interfaz
 
-- **Chat** con el asistente y selector de empleado.
-- **Acciones pendientes**: tabla con la herramienta, sus argumentos y las decisiones
-  permitidas. Botones **Aprobar todo** y **Rechazar todo**.
-- **Trazas**: últimos turnos, herramientas usadas, `trace_id` y enlace a Langfuse cuando
-  está configurado.
+Hay dos interfaces con el mismo backend:
+
+- **Gradio (`app.py`)**: chat, selector de empleado, tabla de acciones pendientes,
+  pestaña de trazas y de documentos.
+- **Streamlit (`streamlit_app.py`)**: chat, selector de empleado, aprobaciones y trazas
+  en la barra lateral. Es la interfaz que se despliega en Streamlit Community Cloud.
+
+Ambas incluyen:
+
+- **Chat** con el asistente.
+- **Acciones pendientes**: herramienta, argumentos y decisiones permitidas. Botones
+  **Aprobar todo** y **Rechazar todo**.
+- **Trazas**: últimos turnos, herramientas usadas, `trace_id` y enlace a Langfuse.
 - **Documentos**: índice de la documentación interna cargada.
 
 ## Estructura
 
 ```
 app.py                 Interfaz Gradio
+streamlit_app.py       Interfaz Streamlit (Streamlit Community Cloud)
 agent/                 Configuración, RAG BM25, herramientas, agente y trazas
 data/docs/             8 documentos internos de Aurora Tech
 data/registro/         solicitudes.jsonl, incidencias.jsonl, correos.jsonl
 data/salidas/borradores/  Borradores Markdown generados
 data/trazas/           Registro local de trazas
-scripts/               check_setup.py, demo_cli.py y reset_demo.py
+scripts/               check_setup.py, demo_cli.py, reset_demo.py y deploy_hf.py
 tests/                 Tests offline de RAG, almacén, herramientas y HITL
 docs/MEMORIA.md        Documento de la asignatura (PLN, arquitectura, límites)
 docs/GUION_VIDEO.md    Guion escena a escena
@@ -113,13 +123,40 @@ solo entonces, la herramienta escribe el registro y el borrador.
 
 Cada turno se envía a Langfuse con `session_id`, `user_id` y etiquetas
 `aurora-tech`, `asistente-interno` y `demo`. En la traza se ven la llamada al modelo, las
-herramientas, la interrupción y la reanudación tras la aprobación. Si no hay claves, la
-pestaña **Trazas** muestra el resumen local.
+herramientas, la interrupción y la reanudación tras la aprobación. Si no hay claves, el
+panel de trazas muestra el resumen local.
 
 La validación en vivo con las seis peticiones y los `trace_id` obtenidos está documentada
 en `docs/MEMORIA.md` (§6.4).
 
-## Despliegue en Hugging Face Spaces
+## Despliegue en Streamlit Community Cloud (gratuito)
+
+Hugging Face exige ahora una suscripción **PRO** para alojar Spaces de Gradio/Docker en
+CPU gratuita (la API devuelve `402 Payment Required`). Por eso la demo pública usa
+Streamlit Community Cloud, que es gratuito y acepta Streamlit como interfaz.
+
+1. Entra en https://share.streamlit.io e inicia sesión con GitHub.
+2. **New app** → repositorio `masusforguez/aurora-tech-asistente`, rama `main`,
+   archivo principal `streamlit_app.py`.
+3. En **Advanced settings**, selecciona Python 3.12 y pega los secrets en formato TOML:
+   ```toml
+   OPENROUTER_API_KEY = "sk-or-v1-..."
+   OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+   LANGFUSE_PUBLIC_KEY = "pk-lf-..."
+   LANGFUSE_SECRET_KEY = "sk-lf-..."
+   LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
+   ```
+4. Pulsa **Deploy** y espera al build.
+5. La URL será similar a `https://<usuario>-aurora-tech-asistente.streamlit.app`.
+   Puedes fijar un subdominio desde la configuración de la app.
+
+Streamlit Cloud instala `requirements.txt` y ejecuta `streamlit_app.py`. La app copia los
+secrets a variables de entorno antes de cargar `agent/config.py`.
+
+## Despliegue en Hugging Face Spaces (requiere PRO)
+
+> La cuenta gratuita de Hugging Face ya no permite crear Spaces de Gradio o Docker en
+> CPU gratuita; la API responde `402`. El script sigue disponible para cuentas con PRO.
 
 El script `scripts/deploy_hf.py` automatiza el despliegue:
 
@@ -148,6 +185,6 @@ de Hugging Face al README del Space.
 ## Entrega
 
 - Repositorio con código y `docs/MEMORIA.md`.
-- Agente desplegado (Space de Hugging Face).
+- Agente desplegado en Streamlit Community Cloud (o Space de Hugging Face con PRO).
 - Vídeo corto siguiendo `docs/GUION_VIDEO.md`.
 - Enlace público a varias trazas de Langfuse.

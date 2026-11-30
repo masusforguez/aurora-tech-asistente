@@ -369,18 +369,25 @@ prompt y se ampliaría el corpus.
 
 ## 7. Despliegue
 
-1. Crear un token **Write** en Hugging Face y guardarlo en `.hf_token`.
-2. Ejecutar `python scripts/deploy_hf.py`. El script crea el Space público, configura
-   los secrets y variables (`OPENROUTER_API_KEY`, modelo, claves de Langfuse), sube el
-   proyecto y genera el `README.md` del Space con el frontmatter `sdk: gradio`,
-   `app_file: app.py`. El README de GitHub se mantiene limpio.
-3. El Space instala `requirements.txt` y arranca `app.py`; el script espera al build y
-   muestra la URL.
-4. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace del Space y de las
+La cuenta gratuita de Hugging Face ya no permite crear Spaces de Gradio o Docker en CPU
+gratuita: la API responde `402 Payment Required` y exige una suscripción PRO. Por eso la
+demo pública se despliega en **Streamlit Community Cloud**, que es gratuito y admite
+Streamlit como interfaz (la rúbrica acepta Gradio, Streamlit o similar).
+
+1. Repositorio público en GitHub: `masusforguez/aurora-tech-asistente`.
+2. En https://share.streamlit.io, **New app** → repositorio, rama `main`, archivo
+   `streamlit_app.py`, Python 3.12.
+3. En **Secrets**, pegar el TOML con `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, claves de
+   Langfuse y `LANGFUSE_BASE_URL`.
+4. **Deploy**; la URL queda como `https://<usuario>-aurora-tech-asistente.streamlit.app`.
+5. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace de la app y de las
    trazas.
 
+El script `scripts/deploy_hf.py` sigue disponible para cuentas de Hugging Face con PRO:
+crea el Space, configura los secrets y genera el README con el frontmatter necesario.
+
 > Limitación de la demo: `MemorySaver` guarda los hilos en memoria y el sistema de
-> ficheros del Space es efímero. Para producción se usaría un *checkpointer* persistente
+> ficheros es efímero. Para producción se usaría un *checkpointer* persistente
 > (Postgres/Redis) y un almacén de ficheros externo.
 
 ---
