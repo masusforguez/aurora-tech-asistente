@@ -139,7 +139,7 @@ Decisiones reservadas explícitamente a personas:
 ```mermaid
 flowchart LR
     U[Empleado] --> UI[Interfaz Streamlit]
-    UI --> A[DeepAgent<br/>Nemotron 3 Ultra free vía OpenRouter]
+    UI --> A[DeepAgent<br/>DeepSeek V4.1 Flash 1017 vía OpenRouter]
 
     A -->|buscar_documentos| R[RAG BM25<br/>data/docs]
     A -->|listar_documentos| R
@@ -197,14 +197,14 @@ sequenceDiagram
 
 ### 5.1 Modelo y framework
 
-- **Modelo:** la configuración actual usa `nvidia/nemotron-3.5-lightning:free`, un modelo
-  gratuito con *tool calling*, porque la cuenta de OpenRouter del proyecto no tiene
-  créditos. En pruebas puntuales, una llamada mínima con herramienta respondió en 0,85 s
-  y una consulta integrada de vacaciones con RAG en 9,63 s; la latencia depende del
-  proveedor y su carga. El código permite cambiar a `openai/gpt-4o-mini` con
-  `OPENROUTER_MODEL`; es la opción recomendada para producción por su mayor fiabilidad.
-  Temperatura 0, timeout de 30 s y sin reintentos automáticos para que los fallos del
-  proveedor se muestren pronto.
+- **Modelo:** la configuración actual usa `deepseek/deepseek-v4.1-flash-1017`. Se verificó
+  su acceso con la clave actual de OpenRouter, una llamada de herramienta sintética en
+  1,3 s y una consulta integrada con RAG en 9,88 s, con citas y uso de herramientas. La
+  consulta fue más completa que la prueba anterior con Nemotron, aunque la latencia fue
+  similar (9,63 s), no menor. En el catálogo consultado, la tarifa era $0.02/1M tokens de
+  entrada y $0.20/1M de salida; puede cambiar. `baidu/ernie-5.5-flash-preview:free` queda
+  como alternativa gratuita con *tool calling*. Temperatura 0, timeout de 30 s y sin
+  reintentos automáticos para mostrar pronto los errores del proveedor.
 - **Framework:** **DeepAgents 0.7.43** sobre **LangGraph**. DeepAgents aporta el bucle de
   agente, el estado persistente y la integración de interrupciones; LangGraph aporta el
   `MemorySaver` y la reanudación con `Command`.
@@ -328,7 +328,7 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 
 ### 6.3 Pruebas automáticas
 
-`pytest -q` ejecuta 23 pruebas sin necesidad de clave de API:
+`pytest -q` ejecuta 26 pruebas sin necesidad de clave de API:
 
 - **RAG:** recuperación de vacaciones, IT y viajes; documentos vacíos; consultas sin
   resultados.
@@ -339,7 +339,8 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 
 ### 6.4 Validación en vivo
 
-Con el modelo gratuito y las claves reales se ejecutaron las seis peticiones de la demo.
+Las siguientes trazas se generaron durante la validación anterior de la demo con Nemotron
+gratuito y claves reales; se conservan como registro histórico.
 Resultados y trazas generadas (proyecto de Langfuse del autor):
 
 | Flujo | Resultado | Trace ID |

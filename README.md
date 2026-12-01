@@ -4,8 +4,8 @@ Asistente interno de **Aurora Tech** (empresa ficticia de consultoría tecnológ
 resuelve dudas de RRHH e IT con la documentación interna de la empresa y prepara
 acciones administrativas reales con **aprobación humana**.
 
-Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
-`nvidia/nemotron-3.5-lightning:free` vía **OpenRouter**, trazas en **Langfuse** y una
+Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo
+`deepseek/deepseek-v4.1-flash-1017` vía **OpenRouter**, trazas en **Langfuse** y una
 única interfaz **Streamlit**, preparada para Streamlit Community Cloud.
 
 ## Qué hace
@@ -39,15 +39,15 @@ Edita `.env` y añade tu clave de OpenRouter:
 
 ```env
 OPENROUTER_API_KEY=sk-or-v1-...
-# Modelo gratuito con tool calling (no requiere créditos).
-OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free
+# DeepSeek Flash con tool calling; se factura por tokens.
+OPENROUTER_MODEL=deepseek/deepseek-v4.1-flash-1017
 ```
 
-> La cuenta de OpenRouter del proyecto no tiene créditos, así que la demo usa un modelo
-> `:free` con *tool calling*. Si añades créditos, puedes cambiar a
-> `openai/gpt-4o-mini` para obtener más calidad y menos límites de peticiones. Si el
-> modelo gratuito devuelve `429`, prueba
-> `OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free`.
+> El modelo se probó con *tool calling* y una consulta RAG. La tarifa consultada durante
+> la prueba era de $0.02/1M tokens de entrada y $0.20/1M de salida; consulta el precio
+> vigente en OpenRouter antes de usarlo. Si no tienes saldo, puedes elegir un modelo
+> gratuito compatible, por ejemplo `OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free`.
+> `openai/gpt-4o-mini` sigue disponible como alternativa de pago.
 
 Opcionalmente, crea un proyecto gratuito en [Langfuse Cloud](https://cloud.langfuse.com)
 y añade `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` y `LANGFUSE_BASE_URL`. Sin claves,
@@ -140,7 +140,7 @@ en `docs/MEMORIA.md` (§6.4).
 3. En **Advanced settings**, selecciona Python 3.12 y pega los secrets en formato TOML:
    ```toml
    OPENROUTER_API_KEY = "sk-or-v1-..."
-   OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"
+   OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
    LANGFUSE_PUBLIC_KEY = "pk-lf-..."
    LANGFUSE_SECRET_KEY = "sk-lf-..."
    LANGFUSE_BASE_URL = "https://cloud.langfuse.com"

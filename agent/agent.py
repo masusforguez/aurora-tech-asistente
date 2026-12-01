@@ -107,7 +107,7 @@ def _invoke(agent_obj, payload, cfg: dict[str, Any]):
             raise RuntimeError(
                 "OpenRouter no tiene créditos para el modelo configurado. Usa un "
                 "modelo gratuito con tool calling "
-                "(OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free) o añade "
+                "(OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free) o añade "
                 "créditos en https://openrouter.ai/settings/credits."
             ) from exc
         if "Error code: 429" in text or "rate-limited" in text:
