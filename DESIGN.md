@@ -12,23 +12,23 @@ encuentre una respuesta y revise cualquier acción antes de aprobarla.
 
 | Uso | Valor |
 |---|---|
-| Fondo principal | `#0b111b` |
-| Superficie | `#121d2b` |
-| Navegación | `#080e17` |
-| Texto principal | `#dce5ef` |
-| Acción principal | `#4b8c89` |
-| Detalle de corona | `#a88d58` |
+| Fondo principal | `#111315` |
+| Superficie | `#1c1e21` |
+| Navegación | `#0b0d10` |
+| Azul marino | `#111c2a` |
+| Texto principal | `#e6e2d9` |
+| Acento y selección | `#aa925c` |
 | Tipografía | Sans serif del sistema |
 
-El fondo azul casi negro reduce el brillo; las superficies elevadas separan el chat y las
-sugerencias sin recurrir a tarjetas claras. El verde petróleo marca la acción principal y
-el oro apagado queda reservado al emblema.
+El grafito y el negro son la base para reducir el brillo. El azul marino se reserva para el
+encabezado de marca y algunos controles; el oro apagado señala el logo, los bordes y los
+estados de selección sin dominar la pantalla.
 
 ## Composición e interacción
 
 - Contenido alineado a la izquierda, con un ancho de lectura limitado.
-- Las sugerencias se agrupan por área de trabajo, con controles de superficie clara sobre
-  un fondo azul grisáceo.
+- Las sugerencias se agrupan por área de trabajo, en superficies grafito con un borde dorado
+  discreto que se acentúa al pasar el puntero.
 - Las aprobaciones aparecen junto a la conversación y muestran sus argumentos antes de
   permitir la decisión.
 - La barra lateral oscura agrupa el selector de empleado, los documentos y las trazas; los

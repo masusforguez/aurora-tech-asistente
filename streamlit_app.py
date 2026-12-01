@@ -175,59 +175,65 @@ st.markdown(
     <style>
     .stApp,
     [data-testid="stAppViewContainer"] {
-        background-color: #0b111b;
+        background-color: #111315;
     }
     [data-testid="stMainBlockContainer"] {
         max-width: 960px;
-        padding-top: 1.5rem;
+        padding-top: 2rem;
         padding-bottom: 3rem;
     }
     .brand-banner {
         align-items: center;
         background: #111c2a;
-        border: 1px solid #26384b;
-        border-left: 5px solid #a88d58;
+        border: 1px solid #303a47;
+        border-left: 5px solid #aa925c;
         border-radius: 17px;
-        color: #e3eaf2;
+        color: #e6e2d9;
         display: flex;
         gap: 1rem;
         margin-bottom: 1.75rem;
+        margin-top: 0.4rem;
+        min-height: 104px;
+        overflow: visible;
         padding: 1.1rem 1.35rem;
     }
     .brand-mark {
         align-items: center;
-        background: #19293a;
-        border: 1px solid #34495e;
+        background: #1a2838;
+        border: 1px solid #67583b;
         border-radius: 15px;
         display: flex;
-        flex: 0 0 60px;
-        height: 60px;
+        flex: 0 0 68px;
+        height: 68px;
         justify-content: center;
-        width: 60px;
+        overflow: visible;
+        width: 68px;
     }
     .brand-mark svg {
-        height: 44px;
-        width: 44px;
+        display: block;
+        height: 50px;
+        overflow: visible;
+        width: 50px;
     }
     .brand-copy {
         min-width: 0;
     }
     .brand-name {
-        color: #e8edf3;
+        color: #eeeae2;
         font-size: 1.25rem;
         font-weight: 700;
         line-height: 1.25;
     }
     .brand-tagline {
-        color: #a7b5c5;
+        color: #a9adb2;
         font-size: 0.9rem;
         margin-top: 0.25rem;
     }
     .brand-context {
-        background: #1a2a3a;
-        border: 1px solid #34495b;
+        background: #1b2735;
+        border: 1px solid #5b503a;
         border-radius: 8px;
-        color: #b6d0ce;
+        color: #c4b183;
         font-size: 0.85rem;
         margin-left: auto;
         padding: 0.45rem 0.7rem;
@@ -235,46 +241,53 @@ st.markdown(
     }
     [data-testid="stSidebar"],
     [data-testid="stSidebar"] > div:first-child {
-        background-color: #080e17;
+        background-color: #0b0d10;
     }
     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] label,
     [data-testid="stSidebar"] summary,
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-        color: #d6e0ea !important;
+        color: #d9d7d1 !important;
     }
     [data-testid="stSidebar"] [data-testid="stExpander"] {
-        border-color: #283749;
+        border-color: #343638;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"]:hover {
+        border-color: #716142;
     }
     [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
-        background: #111c2a;
-        border-color: #2a3b4e;
-        color: #dce5ef;
+        background: #171a1e;
+        border-color: #34373b;
+        color: #dedbd4;
     }
     [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
-        background: #182638;
-        border-color: #43586b;
-        color: #f0f4f8;
+        background: #1b2532;
+        border-color: #8c784d;
+        color: #f3efe7;
     }
     [data-testid="stSidebar"] [data-baseweb="select"] > div {
-        background: #111c2a;
-        border-color: #2a3b4e;
-        color: #dce5ef;
+        background: #171a1e;
+        border-color: #34373b;
+        color: #dedbd4;
     }
     [data-testid="stMainBlockContainer"] h1,
     [data-testid="stMainBlockContainer"] h2 {
-        color: #e3eaf2;
+        color: #e9e5dc;
+    }
+    [data-testid="stMainBlockContainer"] h2 {
+        border-bottom: 1px solid #423a2b;
+        padding-bottom: 0.4rem;
     }
     [data-testid="stButton"] > button {
         min-height: 44px;
     }
     [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"] {
-        background: #121d2b;
-        border: 1px solid #2a394b;
-        border-left: 4px solid #4b8c89;
+        background: #1c1e21;
+        border: 1px solid #36383b;
+        border-left: 4px solid #796845;
         border-radius: 11px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-        color: #dce5ef;
+        color: #e1ded7;
         font-weight: 600;
         transition:
             background-color 160ms ease,
@@ -282,14 +295,18 @@ st.markdown(
             transform 160ms ease;
     }
     [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"]:hover {
-        background: #192838;
-        border-color: #466766;
+        background: #252930;
+        border-color: #9b8555;
         transform: translateY(-1px);
     }
     [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-primary"] {
-        background: #397875;
-        border-color: #397875;
-        color: #ffffff;
+        background: #8f794b;
+        border-color: #8f794b;
+        color: #141516;
+    }
+    [data-testid="stChatInput"] {
+        background-color: #1c1e21;
+        border-color: #36383b;
     }
     [data-testid="stChatInputSubmitButton"],
     [data-testid="stExpandSidebarButton"],
@@ -299,28 +316,40 @@ st.markdown(
         min-height: 44px;
     }
     :focus-visible {
-        outline: 3px solid #0e6763 !important;
+        outline: 3px solid #aa925c !important;
         outline-offset: 3px;
     }
     @media (max-width: 640px) {
         [data-testid="stMainBlockContainer"] {
-            padding: 1rem 1rem 2rem;
+            padding: 1.5rem 1rem 2rem;
         }
         .brand-banner {
-            gap: 0.75rem;
+            display: grid;
+            gap: 0.65rem 0.75rem;
+            grid-template-areas:
+                "mark copy"
+                ". context";
+            grid-template-columns: 58px minmax(0, 1fr);
             padding: 0.9rem;
         }
         .brand-mark {
-            flex-basis: 52px;
-            height: 52px;
-            width: 52px;
+            flex: none;
+            grid-area: mark;
+            height: 58px;
+            width: 58px;
         }
         .brand-mark svg {
-            height: 40px;
-            width: 40px;
+            height: 44px;
+            width: 44px;
+        }
+        .brand-copy {
+            grid-area: copy;
         }
         .brand-context {
-            margin-left: 60px;
+            grid-area: context;
+            justify-self: start;
+            margin-left: 0;
+            white-space: normal;
         }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -340,12 +369,12 @@ st.markdown(
         <div class="brand-mark" role="img" aria-label="Corona de Aurora Tech">
             <svg viewBox="0 0 64 64" aria-hidden="true">
                 <path d="M12 45 8 23l14 11 10-19 10 19 14-11-4 22H12Z"
-                      fill="#a88d58"/>
-                <path d="M16 50h32" fill="none" stroke="#d0b779"
+                      fill="#aa925c"/>
+                <path d="M16 50h32" fill="none" stroke="#c4b183"
                       stroke-linecap="round" stroke-width="4"/>
-                <circle cx="8" cy="21" r="3" fill="#5f9a97"/>
-                <circle cx="32" cy="12" r="3" fill="#5f9a97"/>
-                <circle cx="56" cy="21" r="3" fill="#5f9a97"/>
+                <circle cx="8" cy="21" r="3" fill="#a9adb2"/>
+                <circle cx="32" cy="12" r="3" fill="#a9adb2"/>
+                <circle cx="56" cy="21" r="3" fill="#a9adb2"/>
             </svg>
         </div>
         <div class="brand-copy">
