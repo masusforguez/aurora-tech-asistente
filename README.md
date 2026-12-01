@@ -84,11 +84,21 @@ pytest -q
 
 La interfaz Streamlit (`streamlit_app.py`) incluye:
 
-- **Chat** con el asistente.
-- **Acciones pendientes**: herramienta, argumentos y decisiones permitidas. Botones
-  **Aprobar todo** y **Rechazar todo**.
+- **Chat** con accesos directos a consultas frecuentes en la pantalla inicial.
+- **Acciones pendientes**: detalles y botones **Aprobar todo** y **Rechazar todo** en
+  la conversación, visibles también en móvil.
 - **Trazas**: últimos turnos, herramientas usadas, `trace_id` y enlace a Langfuse.
-- **Documentos**: índice de la documentación interna cargada.
+- **Documentos**: índice de la documentación interna cargada en la barra lateral.
+- **Diagnóstico**: configuración del modelo y estado de Langfuse, plegados en la barra
+  lateral para no distraer durante el uso normal.
+
+Las skills de Copilot del proyecto están en `.github/skills/`. Incluyen `antislop-ui` y
+`antislop-layoutmobile` de [anti-slop](https://github.com/miqdadbadjuber/anti-slop), y
+`frontend-design` y `webapp-testing` de
+[Anthropic Skills](https://github.com/anthropics/skills), con las licencias y recursos
+que acompañan a sus repositorios. Solo afectan al trabajo de desarrollo, no a la
+aplicación desplegada. La dirección visual de la interfaz está documentada en
+[DESIGN.md](DESIGN.md).
 
 ## Estructura
 

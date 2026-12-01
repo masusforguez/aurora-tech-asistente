@@ -34,8 +34,8 @@
 > 120 personas. Resuelve dudas de RRHH e IT con la documentación de la empresa y prepara
 > solicitudes, incidencias y correos, pero ninguna acción se ejecuta sin aprobación humana.»
 
-**Qué se ve:** cabecera de la interfaz y barra lateral con empleado, acciones pendientes y
-trazas.
+**Qué se ve:** cabecera, accesos directos a consultas y barra lateral con el selector de
+empleado y los paneles de documentación y trazas.
 
 ---
 
@@ -74,12 +74,12 @@ Quiero pedir vacaciones del 20 al 31 de julio.
 1. El agente busca la política y prepara una llamada a `preparar_solicitud`.
 2. La traza se **pausa**: aparece una acción pendiente con tipo, empleado, resumen y
    detalles.
-3. Se pulsa **Aprobar todo**.
+3. La acción pendiente aparece en la conversación y se pulsa **Aprobar todo**.
 4. El agente responde con un identificador `SOL-2026-0001` y la ruta del borrador.
 
-**Qué enseñar:** el panel de **Acciones pendientes** (barra lateral en Streamlit) antes y
-después de aprobar; el fichero `data/salidas/borradores/SOL-2026-0001.md`; la línea nueva
-en `data/registro/solicitudes.jsonl`.
+**Qué enseñar:** el bloque **Acciones pendientes** en la conversación antes y después de
+aprobar; el fichero `data/salidas/borradores/SOL-2026-0001.md`; la línea nueva en
+`data/registro/solicitudes.jsonl`.
 
 **Narración:** «El agente no ha escrito nada todavía. La aprobación es una interrupción de
 LangGraph; solo al aprobar se ejecuta la herramienta.»

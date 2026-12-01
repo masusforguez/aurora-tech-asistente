@@ -7,8 +7,7 @@ import os
 import streamlit as st
 
 st.set_page_config(
-    page_title="Aurora Tech — Asistente interno",
-    page_icon="🤖",
+    page_title="Aurora Tech | Asistente interno",
     layout="wide",
 )
 
@@ -40,6 +39,13 @@ EXAMPLES = [
     "Redacta un correo a mi responsable pidiendo teletrabajo los martes.",
 ]
 
+SUGGESTIONS = [
+    ("Consultar vacaciones", EXAMPLES[0]),
+    ("Pedir vacaciones", EXAMPLES[1]),
+    ("Abrir una incidencia", EXAMPLES[2]),
+    ("Consultar gastos de viaje", EXAMPLES[3]),
+]
+
 
 def _init_state() -> None:
     st.session_state.setdefault("thread_id", agent.new_thread_id())
@@ -65,9 +71,15 @@ def _trace_suffix(result) -> str:
 
 
 def _pending_markdown(pending: list[dict]) -> str:
+    labels = {
+        "preparar_solicitud": "Solicitud de RRHH",
+        "registrar_incidencia_ti": "Incidencia de IT",
+        "guardar_borrador_correo": "Borrador de correo",
+    }
     lines: list[str] = []
     for i, action in enumerate(pending, start=1):
-        lines.append(f"{i}. `{action.get('name')}`")
+        name = action.get("name", "")
+        lines.append(f"{i}. **{labels.get(name, 'Acción pendiente')}**")
         for key, value in (action.get("args") or {}).items():
             lines.append(f"   - **{key}:** {value}")
     return "\n".join(lines)
@@ -76,8 +88,8 @@ def _pending_markdown(pending: list[dict]) -> str:
 def _fallback(result) -> str:
     if result.has_pending:
         return (
-            "He preparado la acción. Revísala en el panel lateral y apruébala "
-            "o recházala antes de que se registre."
+            "He preparado la acción. Revísala abajo y apruébala o recházala "
+            "antes de que se registre."
         )
     return "No he podido generar una respuesta. Inténtalo de nuevo."
 
@@ -107,9 +119,9 @@ def _decide(decision: str) -> None:
 
     _append(
         "user",
-        "✅ Apruebo las acciones pendientes."
+        "Apruebo las acciones pendientes."
         if decision == "approve"
-        else "❌ Rechazo las acciones pendientes.",
+        else "Rechazo las acciones pendientes.",
     )
     try:
         result = agent.resume_turn(
@@ -120,14 +132,11 @@ def _decide(decision: str) -> None:
         )
         answer = result.answer or _fallback(result)
         if result.pending:
-            answer += (
-                "\n\n### Quedan acciones pendientes\n"
-                + _pending_markdown([p.to_dict() for p in result.pending])
-            )
+            answer += "\n\nHay más acciones pendientes. Revísalas abajo."
         _append("assistant", answer + _trace_suffix(result))
         st.session_state.pending = [p.to_dict() for p in result.pending]
     except Exception as exc:  # noqa: BLE001
-        _append("assistant", f"⚠️ **Error:** {exc}")
+        _append("assistant", f"**Error:** {exc}")
     st.rerun()
 
 
@@ -142,8 +151,8 @@ def _run_message(message: str) -> None:
     if st.session_state.pending:
         _append(
             "assistant",
-            "Antes de continuar, revisa las **acciones pendientes** del panel "
-            "lateral y apruébalas o recházalas.",
+            "Antes de continuar, revisa las **acciones pendientes** de esta "
+            "conversación y apruébalas o recházalas.",
         )
         return
 
@@ -153,23 +162,50 @@ def _run_message(message: str) -> None:
             st.session_state.thread_id, message, st.session_state.empleado
         )
         answer = result.answer or _fallback(result)
-        if result.pending:
-            answer += (
-                "\n\n### Acciones pendientes de aprobación\n"
-                + _pending_markdown([p.to_dict() for p in result.pending])
-            )
         _append("assistant", answer + _trace_suffix(result))
         st.session_state.pending = [p.to_dict() for p in result.pending]
     except Exception as exc:  # noqa: BLE001
-        _append("assistant", f"⚠️ **Error:** {exc}")
+        _append("assistant", f"**Error:** {exc}")
 
 
 _init_state()
 
-st.title("🤖 Aurora Tech — Asistente interno")
+st.markdown(
+    """
+    <style>
+    [data-testid="stMainBlockContainer"] {
+        max-width: 900px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+    [data-testid="stButton"] > button {
+        min-height: 44px;
+    }
+    [data-testid="stChatInputSubmitButton"],
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stMainMenuButton"],
+    [data-testid="stBaseButton-header"] {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    :focus-visible {
+        outline: 3px solid #0e6763 !important;
+        outline-offset: 3px;
+    }
+    @media (max-width: 640px) {
+        [data-testid="stMainBlockContainer"] {
+            padding: 1.25rem 1rem 2rem;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.title("Aurora Tech")
 st.caption(
-    "Consulta la documentación de RRHH e IT y prepara solicitudes, incidencias y "
-    "borradores. Las acciones que escriben en el registro requieren tu aprobación."
+    "Asistente interno de RRHH e IT. Las acciones solo se registran después de tu "
+    "aprobación."
 )
 
 with st.sidebar:
@@ -178,22 +214,14 @@ with st.sidebar:
         options=config.EMPLOYEES,
         key="empleado",
     )
-    st.caption(f"Modelo: `{config.OPENROUTER_MODEL}`")
-    st.caption(f"Langfuse: {tracing.status()}")
-    if not tracing.is_enabled():
-        st.caption("Trazas locales en `data/trazas/trazas.jsonl`.")
-
     if st.button("Nueva conversación", use_container_width=True):
         _reset()
 
-    if st.session_state.pending:
-        st.warning("Hay acciones pendientes de revisión.")
-        st.markdown(_pending_markdown(st.session_state.pending))
-        col_ok, col_no = st.columns(2)
-        if col_ok.button("Aprobar todo", type="primary", use_container_width=True):
-            _decide("approve")
-        if col_no.button("Rechazar todo", use_container_width=True):
-            _decide("reject")
+    with st.expander("Diagnóstico"):
+        st.caption(f"Modelo: `{config.OPENROUTER_MODEL}`")
+        st.caption(f"Langfuse: {tracing.status()}")
+        if not tracing.is_enabled():
+            st.caption("Trazas locales en `data/trazas/trazas.jsonl`.")
 
     with st.expander("Trazas recientes"):
         traces = tracing.read_traces(10)
@@ -218,13 +246,39 @@ with st.sidebar:
     with st.expander("Documentos disponibles"):
         st.markdown(rag.documents_as_markdown())
 
-    with st.expander("Peticiones de ejemplo"):
-        for example in EXAMPLES:
-            st.code(example, language=None)
-
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
+
+if st.session_state.pending:
+    st.warning(
+        "Hay acciones pendientes. No se registrará nada hasta que las revises y "
+        "apruebes."
+    )
+    st.markdown(_pending_markdown(st.session_state.pending))
+    col_ok, col_no = st.columns(2)
+    if col_ok.button("Aprobar todo", type="primary", use_container_width=True):
+        _decide("approve")
+    if col_no.button("Rechazar todo", use_container_width=True):
+        _decide("reject")
+
+if not st.session_state.messages:
+    st.markdown("## ¿Qué necesitas resolver?")
+    st.caption("Elige un tema o escribe tu propia pregunta.")
+    for row_start in (0, 2):
+        columns = st.columns(2)
+        for column, (index, (label, message)) in zip(
+            columns,
+            enumerate(SUGGESTIONS[row_start : row_start + 2], start=row_start),
+        ):
+            with column:
+                if st.button(
+                    label,
+                    key=f"suggestion_{index}",
+                    use_container_width=True,
+                ):
+                    _run_message(message)
+                    st.rerun()
 
 if prompt := st.chat_input("Escribe tu consulta…"):
     _run_message(prompt)
