@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 from agent import config, store
 
 ROOT = Path(__file__).resolve().parent.parent
-HR_PAGE = ROOT / "pages" / "1_RRHH.py"
+HR_PAGE = ROOT / "pages" / "2_RRHH.py"
 
 
 def test_rrhh_no_expone_solicitudes_sin_password(monkeypatch):

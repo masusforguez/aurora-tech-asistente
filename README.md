@@ -82,16 +82,17 @@ pytest -q
 
 ## Interfaz
 
-La interfaz Streamlit (`streamlit_app.py`) incluye:
+La aplicación tiene dos áreas accesibles desde la navegación lateral:
 
-- **Chat** con accesos directos a consultas frecuentes en la pantalla inicial.
+- **Área clientes** (`pages/1_Clientes.py`): chat con accesos directos a consultas
+  frecuentes en la pantalla inicial.
 - **Acciones pendientes**: detalles y botones **Aprobar todo** y **Rechazar todo** en
   la conversación, visibles también en móvil.
 - **Trazas**: últimos turnos, herramientas usadas, `trace_id` y enlace a Langfuse.
 - **Documentos**: índice de la documentación interna cargada en la barra lateral.
 - **Diagnóstico**: configuración del modelo y estado de Langfuse, plegados en la barra
   lateral para no distraer durante el uso normal.
-- **Bandeja de RR. HH.** (`pages/1_RRHH.py`): contadores y filtros para solicitudes
+- **Área RRHH** (`pages/2_RRHH.py`): bandeja con contadores y filtros para solicitudes
   pendientes, aprobadas y rechazadas; muestra el detalle y el historial de revisión.
   RR. HH. puede aprobar o rechazar y guardar quién revisó, la fecha y un comentario.
   Las solicitudes nuevas quedan como `pendiente_revision`; los registros antiguos con
@@ -124,10 +125,10 @@ data/trazas/           Trazas locales
 docs/MEMORIA.md        Memoria del proyecto
 docs/GUION_VIDEO.md    Guion del vídeo de presentación
 docs/arquitectura/     Diagrama HTML autónomo y SVG
-pages/                 Páginas adicionales de Streamlit, incluida RR. HH.
+pages/                 Áreas de Streamlit: clientes y RRHH
 scripts/               Herramientas de comprobación, demo y reinicio
 tests/                 Pruebas offline de RAG, almacén, herramientas, HITL e interfaz
-streamlit_app.py       Entrada principal de Streamlit; debe permanecer en la raíz
+streamlit_app.py       Entrada y navegación de áreas; debe permanecer en la raíz
 DESIGN.md              Guía visual leída por las skills de diseño
 requirements*.txt      Dependencias de ejecución y desarrollo
 run.bat                Arranque local en Windows

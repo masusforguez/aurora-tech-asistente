@@ -3,20 +3,8 @@
 from __future__ import annotations
 
 import hmac
-import os
 
 import streamlit as st
-from streamlit.errors import StreamlitSecretNotFoundError
-
-st.set_page_config(page_title="Aurora Tech | RR. HH.", layout="wide")
-
-try:
-    if "HR_DASHBOARD_PASSWORD" in st.secrets:
-        os.environ.setdefault(
-            "HR_DASHBOARD_PASSWORD", str(st.secrets["HR_DASHBOARD_PASSWORD"])
-        )
-except StreamlitSecretNotFoundError:
-    pass
 
 from agent import config, store  # noqa: E402
 
