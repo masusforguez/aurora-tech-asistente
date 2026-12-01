@@ -1,8 +1,10 @@
+from datetime import datetime, timezone
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
 from agent import agent as agent_module
+from agent import tracing as tracing_module
 from agent.agent import PendingAction, TurnResult
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,7 +60,7 @@ def test_propuesta_pendiente_con_respuesta_vacia_se_muestra_en_el_chat(monkeypat
     monkeypatch.setattr(
         agent_module,
         "run_turn",
-        lambda thread_id, mensaje, empleado: TurnResult(
+        lambda thread_id, mensaje, empleado, request_id="": TurnResult(
             answer="", pending=[pending], thread_id=thread_id
         ),
     )
@@ -76,3 +78,62 @@ def test_propuesta_pendiente_con_respuesta_vacia_se_muestra_en_el_chat(monkeypat
     assert any("No arranca" in item for item in assistant_markdown)
     assert any(button.label == "Aprobar todo" for button in at.button)
     assert any(button.label == "Rechazar todo" for button in at.button)
+
+
+def test_recupera_respuesta_registrada_que_no_se_mostro(monkeypatch):
+    record = {
+        "session_id": "thread-pending",
+        "request_id": "request-pending",
+        "mensaje": "¿Cómo se reembolsan los gastos?",
+        "respuesta": "Presenta la solicitud en el portal de Finance.",
+        "acciones_pendientes": [],
+        "trace_id": "trace-1234",
+        "trace_url": "https://example.test/trace-1234",
+    }
+    monkeypatch.setattr(
+        tracing_module,
+        "read_trace_by_request_id",
+        lambda request_id: record if request_id == "request-pending" else None,
+    )
+
+    at = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60)
+    at.session_state["thread_id"] = "thread-pending"
+    at.session_state["messages"] = [
+        {"role": "user", "content": "¿Cómo se reembolsan los gastos?"}
+    ]
+    at.session_state["pending_turn"] = {"request_id": "request-pending"}
+    at.run()
+
+    assert not list(at.exception)
+    assert any(
+        "Presenta la solicitud en el portal de Finance." in item.value
+        for item in at.markdown
+    )
+    assert any("trace-1234" in item.value for item in at.markdown)
+
+
+def test_recupera_sesion_antigua_por_traza_local_reciente(monkeypatch):
+    record = {
+        "session_id": "thread-legacy",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "mensaje": "¿Cómo se reembolsan los gastos?",
+        "respuesta": "Consulta la política de gastos.",
+        "acciones_pendientes": [],
+        "trace_id": "trace-legacy",
+        "trace_url": "",
+    }
+    monkeypatch.setattr(
+        tracing_module,
+        "read_traces",
+        lambda limit=20: [record],
+    )
+
+    at = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60)
+    at.session_state["thread_id"] = "thread-legacy"
+    at.session_state["messages"] = [
+        {"role": "user", "content": "¿Cómo se reembolsan los gastos?"}
+    ]
+    at.run()
+
+    assert not list(at.exception)
+    assert any("Consulta la política de gastos." in item.value for item in at.markdown)

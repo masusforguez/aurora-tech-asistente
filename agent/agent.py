@@ -209,6 +209,7 @@ def _build_turn_result(
     empleado: str,
     mensaje: str,
     decision: str = "",
+    request_id: str = "",
 ) -> TurnResult:
     pending = _extract_pending(result)
     answer = _last_ai_text(result)
@@ -226,6 +227,7 @@ def _build_turn_result(
             "respuesta": answer,
             "herramientas": tools_used,
             "acciones_pendientes": [p.name for p in pending],
+            "request_id": request_id,
             "trace_id": trace_id,
             "trace_url": url,
         }
@@ -240,7 +242,12 @@ def _build_turn_result(
     )
 
 
-def run_turn(thread_id: str, mensaje: str, empleado: str = config.DEFAULT_EMPLOYEE) -> TurnResult:
+def run_turn(
+    thread_id: str,
+    mensaje: str,
+    empleado: str = config.DEFAULT_EMPLOYEE,
+    request_id: str = "",
+) -> TurnResult:
     if not config.has_llm_key():
         raise RuntimeError(
             "Falta OPENROUTER_API_KEY. Copia .env.example a .env y añade tu clave "
@@ -254,7 +261,9 @@ def run_turn(thread_id: str, mensaje: str, empleado: str = config.DEFAULT_EMPLOY
         {"messages": [{"role": "user", "content": content}]},
         cfg,
     )
-    return _build_turn_result(result, thread_id, empleado, mensaje)
+    return _build_turn_result(
+        result, thread_id, empleado, mensaje, request_id=request_id
+    )
 
 
 def resume_turn(
@@ -262,6 +271,7 @@ def resume_turn(
     decisions: list[dict[str, Any]],
     empleado: str = config.DEFAULT_EMPLOYEE,
     decision_label: str = "decisión humana",
+    request_id: str = "",
 ) -> TurnResult:
     if not config.has_llm_key():
         raise RuntimeError(
@@ -282,4 +292,5 @@ def resume_turn(
         empleado,
         mensaje="Revisión de acciones pendientes",
         decision=decision_label,
+        request_id=request_id,
     )

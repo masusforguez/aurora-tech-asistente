@@ -145,3 +145,22 @@ def read_traces(limit: int = 20) -> list[dict[str, Any]]:
             except json.JSONDecodeError:
                 continue
     return list(reversed(records[-limit:]))
+
+
+def read_trace_by_request_id(request_id: str) -> dict[str, Any] | None:
+    if not request_id:
+        return None
+    path = _traces_path()
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if record.get("request_id") == request_id:
+                return record
+    return None

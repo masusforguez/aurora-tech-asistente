@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import uuid
+from datetime import datetime, timedelta, timezone
 
 import streamlit as st
 
@@ -51,6 +53,7 @@ def _init_state() -> None:
     st.session_state.setdefault("thread_id", agent.new_thread_id())
     st.session_state.setdefault("messages", [])
     st.session_state.setdefault("pending", [])
+    st.session_state.setdefault("pending_turn", None)
     if "empleado" not in st.session_state:
         st.session_state.empleado = config.DEFAULT_EMPLOYEE
 
@@ -68,6 +71,69 @@ def _trace_suffix(result) -> str:
     if getattr(result, "trace_id", ""):
         return f"\n\n_Traza local: `{result.trace_id}`"
     return ""
+
+
+def _trace_suffix_from_record(record: dict) -> str:
+    trace_id = record.get("trace_id", "") or ""
+    trace_url = record.get("trace_url", "") or ""
+    if trace_url:
+        return f"\n\n_Traza Langfuse: [{trace_id[:8]}]({trace_url})_"
+    if trace_id:
+        return f"\n\n_Traza local: `{trace_id}`"
+    return ""
+
+
+def _legacy_completed_trace(message: str) -> dict | None:
+    now = datetime.now(timezone.utc)
+    for record in tracing.read_traces(limit=100):
+        if (
+            record.get("session_id") != st.session_state.thread_id
+            or record.get("mensaje") != message
+            or not record.get("respuesta")
+            or record.get("acciones_pendientes")
+        ):
+            continue
+        try:
+            created_at = datetime.fromisoformat(
+                record.get("timestamp", "").replace("Z", "+00:00")
+            )
+        except ValueError:
+            continue
+        if created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        age = now - created_at.astimezone(timezone.utc)
+        if timedelta(0) <= age <= timedelta(minutes=5):
+            return record
+    return None
+
+
+def _recover_unrendered_turn() -> None:
+    messages = st.session_state.messages
+    if not messages or messages[-1].get("role") != "user":
+        return
+
+    pending_turn = st.session_state.pending_turn
+    if pending_turn:
+        record = tracing.read_trace_by_request_id(
+            pending_turn.get("request_id", "")
+        )
+    else:
+        record = _legacy_completed_trace(messages[-1].get("content", ""))
+
+    if (
+        not record
+        or record.get("session_id") != st.session_state.thread_id
+        or not record.get("respuesta")
+        or record.get("acciones_pendientes")
+    ):
+        return
+
+    _append(
+        "assistant",
+        record["respuesta"] + _trace_suffix_from_record(record),
+    )
+    st.session_state.pending = []
+    st.session_state.pending_turn = None
 
 
 def _pending_markdown(pending: list[dict]) -> str:
@@ -134,6 +200,8 @@ def _decide(decision: str) -> None:
         else:
             decisions.append({"type": "reject"})
 
+    request_id = uuid.uuid4().hex
+    st.session_state.pending_turn = {"request_id": request_id}
     _append(
         "user",
         "Apruebo las acciones pendientes."
@@ -146,12 +214,15 @@ def _decide(decision: str) -> None:
             decisions,
             st.session_state.empleado,
             decision_label=decision,
+            request_id=request_id,
         )
         answer, pending = _assistant_response(result)
         _append("assistant", answer + _trace_suffix(result))
         st.session_state.pending = pending
+        st.session_state.pending_turn = None
     except Exception as exc:  # noqa: BLE001
         _append("assistant", f"**Error:** {exc}")
+        st.session_state.pending_turn = None
     st.rerun()
 
 
@@ -159,6 +230,7 @@ def _reset() -> None:
     st.session_state.thread_id = agent.new_thread_id()
     st.session_state.messages = []
     st.session_state.pending = []
+    st.session_state.pending_turn = None
     st.rerun()
 
 
@@ -171,19 +243,27 @@ def _run_message(message: str) -> None:
         )
         return
 
+    request_id = uuid.uuid4().hex
+    st.session_state.pending_turn = {"request_id": request_id}
     _append("user", message)
     try:
         result = agent.run_turn(
-            st.session_state.thread_id, message, st.session_state.empleado
+            st.session_state.thread_id,
+            message,
+            st.session_state.empleado,
+            request_id=request_id,
         )
         answer, pending = _assistant_response(result)
         _append("assistant", answer + _trace_suffix(result))
         st.session_state.pending = pending
+        st.session_state.pending_turn = None
     except Exception as exc:  # noqa: BLE001
         _append("assistant", f"**Error:** {exc}")
+        st.session_state.pending_turn = None
 
 
 _init_state()
+_recover_unrendered_turn()
 
 st.markdown(
     """
@@ -446,6 +526,10 @@ with st.sidebar:
     with st.expander("Documentos disponibles"):
         st.markdown(rag.documents_as_markdown())
 
+prompt = st.chat_input("Escribe tu consulta…")
+if prompt:
+    _run_message(prompt)
+
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
@@ -498,7 +582,3 @@ if not st.session_state.messages:
                 ):
                     _run_message(message)
                     st.rerun()
-
-if prompt := st.chat_input("Escribe tu consulta…"):
-    _run_message(prompt)
-    st.rerun()
