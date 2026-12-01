@@ -60,8 +60,8 @@ def _build_model():
         api_key=config.OPENROUTER_API_KEY or "not-configured",
         base_url=config.OPENROUTER_BASE_URL,
         temperature=0,
-        max_retries=2,
-        timeout=90,
+        max_retries=0,
+        timeout=30,
         default_headers=headers,
     )
 
@@ -107,7 +107,7 @@ def _invoke(agent_obj, payload, cfg: dict[str, Any]):
             raise RuntimeError(
                 "OpenRouter no tiene créditos para el modelo configurado. Usa un "
                 "modelo gratuito con tool calling "
-                "(OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free) o añade "
+                "(OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free) o añade "
                 "créditos en https://openrouter.ai/settings/credits."
             ) from exc
         if "Error code: 429" in text or "rate-limited" in text:

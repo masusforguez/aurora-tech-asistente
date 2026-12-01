@@ -9,7 +9,8 @@ def test_la_interfaz_streamlit_renderiza_sin_excepciones():
     at = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=60).run()
 
     assert not list(at.exception)
-    assert at.title[0].value == "Aurora Tech"
+    assert at.title[0].value == "¿Qué necesitas resolver?"
+    assert any("Aurora Tech" in item.value for item in at.markdown)
     assert len(at.chat_input) == 1
     assert any(button.label == "Nueva conversación" for button in at.button)
     assert {

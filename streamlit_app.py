@@ -173,13 +173,123 @@ _init_state()
 st.markdown(
     """
     <style>
+    .stApp,
+    [data-testid="stAppViewContainer"] {
+        background-color: #0b111b;
+    }
     [data-testid="stMainBlockContainer"] {
-        max-width: 900px;
-        padding-top: 2rem;
+        max-width: 960px;
+        padding-top: 1.5rem;
         padding-bottom: 3rem;
+    }
+    .brand-banner {
+        align-items: center;
+        background: #111c2a;
+        border: 1px solid #26384b;
+        border-left: 5px solid #a88d58;
+        border-radius: 17px;
+        color: #e3eaf2;
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+        padding: 1.1rem 1.35rem;
+    }
+    .brand-mark {
+        align-items: center;
+        background: #19293a;
+        border: 1px solid #34495e;
+        border-radius: 15px;
+        display: flex;
+        flex: 0 0 60px;
+        height: 60px;
+        justify-content: center;
+        width: 60px;
+    }
+    .brand-mark svg {
+        height: 44px;
+        width: 44px;
+    }
+    .brand-copy {
+        min-width: 0;
+    }
+    .brand-name {
+        color: #e8edf3;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    .brand-tagline {
+        color: #a7b5c5;
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+    .brand-context {
+        background: #1a2a3a;
+        border: 1px solid #34495b;
+        border-radius: 8px;
+        color: #b6d0ce;
+        font-size: 0.85rem;
+        margin-left: auto;
+        padding: 0.45rem 0.7rem;
+        white-space: nowrap;
+    }
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div:first-child {
+        background-color: #080e17;
+    }
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] summary,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #d6e0ea !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stExpander"] {
+        border-color: #283749;
+    }
+    [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
+        background: #111c2a;
+        border-color: #2a3b4e;
+        color: #dce5ef;
+    }
+    [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
+        background: #182638;
+        border-color: #43586b;
+        color: #f0f4f8;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background: #111c2a;
+        border-color: #2a3b4e;
+        color: #dce5ef;
+    }
+    [data-testid="stMainBlockContainer"] h1,
+    [data-testid="stMainBlockContainer"] h2 {
+        color: #e3eaf2;
     }
     [data-testid="stButton"] > button {
         min-height: 44px;
+    }
+    [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"] {
+        background: #121d2b;
+        border: 1px solid #2a394b;
+        border-left: 4px solid #4b8c89;
+        border-radius: 11px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        color: #dce5ef;
+        font-weight: 600;
+        transition:
+            background-color 160ms ease,
+            border-color 160ms ease,
+            transform 160ms ease;
+    }
+    [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"]:hover {
+        background: #192838;
+        border-color: #466766;
+        transform: translateY(-1px);
+    }
+    [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-primary"] {
+        background: #397875;
+        border-color: #397875;
+        color: #ffffff;
     }
     [data-testid="stChatInputSubmitButton"],
     [data-testid="stExpandSidebarButton"],
@@ -194,7 +304,29 @@ st.markdown(
     }
     @media (max-width: 640px) {
         [data-testid="stMainBlockContainer"] {
-            padding: 1.25rem 1rem 2rem;
+            padding: 1rem 1rem 2rem;
+        }
+        .brand-banner {
+            gap: 0.75rem;
+            padding: 0.9rem;
+        }
+        .brand-mark {
+            flex-basis: 52px;
+            height: 52px;
+            width: 52px;
+        }
+        .brand-mark svg {
+            height: 40px;
+            width: 40px;
+        }
+        .brand-context {
+            margin-left: 60px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"] {
+            transition: none;
+            transform: none;
         }
     }
     </style>
@@ -202,10 +334,34 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.title("Aurora Tech")
+st.markdown(
+    """
+    <div class="brand-banner">
+        <div class="brand-mark" role="img" aria-label="Corona de Aurora Tech">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M12 45 8 23l14 11 10-19 10 19 14-11-4 22H12Z"
+                      fill="#a88d58"/>
+                <path d="M16 50h32" fill="none" stroke="#d0b779"
+                      stroke-linecap="round" stroke-width="4"/>
+                <circle cx="8" cy="21" r="3" fill="#5f9a97"/>
+                <circle cx="32" cy="12" r="3" fill="#5f9a97"/>
+                <circle cx="56" cy="21" r="3" fill="#5f9a97"/>
+            </svg>
+        </div>
+        <div class="brand-copy">
+            <div class="brand-name">Aurora Tech</div>
+            <div class="brand-tagline">Personas y tecnología</div>
+        </div>
+        <div class="brand-context">Asistencia interna</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.title("Asistencia interna" if st.session_state.messages else "¿Qué necesitas resolver?")
 st.caption(
-    "Asistente interno de RRHH e IT. Las acciones solo se registran después de tu "
-    "aprobación."
+    "Consulta políticas, prepara solicitudes y recibe ayuda de IT. Las acciones se "
+    "registran solo después de tu aprobación."
 )
 
 with st.sidebar:
@@ -263,13 +419,19 @@ if st.session_state.pending:
         _decide("reject")
 
 if not st.session_state.messages:
-    st.markdown("## ¿Qué necesitas resolver?")
-    st.caption("Elige un tema o escribe tu propia pregunta.")
-    for row_start in (0, 2):
+    st.caption("Empieza por un tema frecuente o escribe tu consulta.")
+    for category, suggestions in (
+        ("Personas", SUGGESTIONS[:2]),
+        ("Tecnología y viajes", SUGGESTIONS[2:]),
+    ):
+        st.markdown(f"## {category}")
         columns = st.columns(2)
         for column, (index, (label, message)) in zip(
             columns,
-            enumerate(SUGGESTIONS[row_start : row_start + 2], start=row_start),
+            enumerate(
+                suggestions,
+                start=0 if category == "Personas" else 2,
+            ),
         ):
             with column:
                 if st.button(

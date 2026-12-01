@@ -60,7 +60,8 @@ def main() -> int:
                 api_key=config.OPENROUTER_API_KEY,
                 base_url=config.OPENROUTER_BASE_URL,
                 temperature=0,
-                timeout=60,
+                max_retries=0,
+                timeout=30,
                 default_headers={
                     "HTTP-Referer": config.OPENROUTER_SITE_URL,
                     "X-Title": config.OPENROUTER_APP_NAME,

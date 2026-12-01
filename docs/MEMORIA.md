@@ -197,11 +197,14 @@ sequenceDiagram
 
 ### 5.1 Modelo y framework
 
-- **Modelo:** la demo se ha validado con `nvidia/nemotron-3-ultra-550b-a55b:free`, un
-  modelo gratuito con *tool calling*, porque la cuenta de OpenRouter del proyecto no tiene
-  créditos. El código permite cambiar a `openai/gpt-4o-mini` con `OPENROUTER_MODEL`; es la
-  opción recomendada para producción por su mayor fiabilidad. Temperatura 0, timeout de
-  90 s y dos reintentos.
+- **Modelo:** la configuración actual usa `nvidia/nemotron-3.5-lightning:free`, un modelo
+  gratuito con *tool calling*, porque la cuenta de OpenRouter del proyecto no tiene
+  créditos. En pruebas puntuales, una llamada mínima con herramienta respondió en 0,85 s
+  y una consulta integrada de vacaciones con RAG en 9,63 s; la latencia depende del
+  proveedor y su carga. El código permite cambiar a `openai/gpt-4o-mini` con
+  `OPENROUTER_MODEL`; es la opción recomendada para producción por su mayor fiabilidad.
+  Temperatura 0, timeout de 30 s y sin reintentos automáticos para que los fallos del
+  proveedor se muestren pronto.
 - **Framework:** **DeepAgents 0.7.43** sobre **LangGraph**. DeepAgents aporta el bucle de
   agente, el estado persistente y la integración de interrupciones; LangGraph aporta el
   `MemorySaver` y la reanudación con `Command`.

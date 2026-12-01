@@ -15,7 +15,7 @@
 4. Ejecuta `python scripts/reset_demo.py` para empezar con identificadores `0001`.
 5. Ten a mano la pestaña **Trazas** de la interfaz y el proyecto de Langfuse.
 
-> La demo usa un modelo gratuito con *tool calling* (`nvidia/nemotron-3-ultra-550b-a55b:free`)
+> La demo usa un modelo gratuito con *tool calling* (`nvidia/nemotron-3.5-lightning:free`)
 > porque la cuenta de OpenRouter no tiene créditos. Si aparece un error `429`, espera unos
 > segundos o cambia a `OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free` en `.env`.
 

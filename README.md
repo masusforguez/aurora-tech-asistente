@@ -5,7 +5,7 @@ resuelve dudas de RRHH e IT con la documentación interna de la empresa y prepar
 acciones administrativas reales con **aprobación humana**.
 
 Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
-`nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** y una
+`nvidia/nemotron-3.5-lightning:free` vía **OpenRouter**, trazas en **Langfuse** y una
 única interfaz **Streamlit**, preparada para Streamlit Community Cloud.
 
 ## Qué hace
@@ -40,7 +40,7 @@ Edita `.env` y añade tu clave de OpenRouter:
 ```env
 OPENROUTER_API_KEY=sk-or-v1-...
 # Modelo gratuito con tool calling (no requiere créditos).
-OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
+OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free
 ```
 
 > La cuenta de OpenRouter del proyecto no tiene créditos, así que la demo usa un modelo
@@ -140,7 +140,7 @@ en `docs/MEMORIA.md` (§6.4).
 3. En **Advanced settings**, selecciona Python 3.12 y pega los secrets en formato TOML:
    ```toml
    OPENROUTER_API_KEY = "sk-or-v1-..."
-   OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+   OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"
    LANGFUSE_PUBLIC_KEY = "pk-lf-..."
    LANGFUSE_SECRET_KEY = "sk-lf-..."
    LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
