@@ -1,8 +1,4 @@
-"""Interfaz Streamlit del asistente interno de Aurora Tech.
-
-Alternativa gratuita a Hugging Face Spaces (que ahora exige PRO para Gradio/Docker).
-Se puede desplegar en Streamlit Community Cloud apuntando a este archivo.
-"""
+"""Interfaz Streamlit del asistente interno de Aurora Tech."""
 
 from __future__ import annotations
 

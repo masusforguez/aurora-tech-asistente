@@ -98,7 +98,7 @@ def main() -> int:
     if failures:
         print(f"Revisa {failures} punto(s) antes de la demo.")
         return 1
-    print("Todo listo. Arranca la interfaz con: python app.py")
+    print("Todo listo. Arranca la interfaz con: streamlit run streamlit_app.py")
     return 0
 
 

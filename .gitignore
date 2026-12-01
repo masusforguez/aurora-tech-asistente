@@ -17,7 +17,6 @@ __pycache__/
 !.env.example
 *.log
 .github_token
-.hf_token
 .streamlit/secrets.toml
 
 # Artefactos generados por el agente

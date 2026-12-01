@@ -5,15 +5,8 @@ resuelve dudas de RRHH e IT con la documentación interna de la empresa y prepar
 acciones administrativas reales con **aprobación humana**.
 
 Implementado con **DeepAgents + LangGraph**, RAG léxico con **BM25**, modelo gratuito
-`nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** e
-interfaces en **Gradio** y **Streamlit**.
-
-> **Sobre el despliegue:** el proyecto se diseñó también para un Space de Hugging Face e
-> incluye `app.py` (Gradio) y `scripts/deploy_hf.py`. Sin embargo, Hugging Face exige
-> ahora el plan **PRO** para alojar Spaces de Gradio/Docker en CPU gratuita (la API
-> devuelve `402 Payment Required`). Como la entrega debe poder probarse sin pagar, la
-> demo pública usa la alternativa gratuita: **Streamlit Community Cloud** con
-> `streamlit_app.py`. La rúbrica acepta Gradio, Streamlit o similar.
+`nvidia/nemotron-3-ultra-550b-a55b:free` vía **OpenRouter**, trazas en **Langfuse** y una
+única interfaz **Streamlit**, preparada para Streamlit Community Cloud.
 
 ## Qué hace
 
@@ -64,9 +57,10 @@ Verifica el entorno y arranca:
 
 ```bash
 python scripts/check_setup.py
-python app.py                    # Interfaz Gradio: http://localhost:7860
-streamlit run streamlit_app.py   # Interfaz Streamlit: http://localhost:8501
+streamlit run streamlit_app.py   # http://localhost:8501
 ```
+
+En Windows también puedes arrancar la aplicación con `run.bat`.
 
 Demo por terminal (útil para el vídeo):
 
@@ -88,14 +82,7 @@ pytest -q
 
 ## Interfaz
 
-Hay dos interfaces con el mismo backend:
-
-- **Gradio (`app.py`)**: chat, selector de empleado, tabla de acciones pendientes,
-  pestaña de trazas y de documentos.
-- **Streamlit (`streamlit_app.py`)**: chat, selector de empleado, aprobaciones y trazas
-  en la barra lateral. Es la interfaz que se despliega en Streamlit Community Cloud.
-
-Ambas incluyen:
+La interfaz Streamlit (`streamlit_app.py`) incluye:
 
 - **Chat** con el asistente.
 - **Acciones pendientes**: herramienta, argumentos y decisiones permitidas. Botones
@@ -106,15 +93,14 @@ Ambas incluyen:
 ## Estructura
 
 ```
-app.py                 Interfaz Gradio
-streamlit_app.py       Interfaz Streamlit (Streamlit Community Cloud)
+streamlit_app.py       Interfaz Streamlit (local y Streamlit Community Cloud)
 agent/                 Configuración, RAG BM25, herramientas, agente y trazas
 data/docs/             8 documentos internos de Aurora Tech
 data/registro/         solicitudes.jsonl, incidencias.jsonl, correos.jsonl
 data/salidas/borradores/  Borradores Markdown generados
 data/trazas/           Registro local de trazas
-scripts/               check_setup.py, demo_cli.py, reset_demo.py y deploy_hf.py
-tests/                 Tests offline de RAG, almacén, herramientas y HITL
+scripts/               check_setup.py, demo_cli.py y reset_demo.py
+tests/                 Tests offline de RAG, almacén, herramientas, HITL e interfaz
 docs/MEMORIA.md        Documento de la asignatura (PLN, arquitectura, límites)
 docs/GUION_VIDEO.md    Guion escena a escena
 ```
@@ -138,10 +124,6 @@ en `docs/MEMORIA.md` (§6.4).
 
 ## Despliegue elegido: Streamlit Community Cloud (gratuito)
 
-Hugging Face exige ahora una suscripción **PRO** para alojar Spaces de Gradio/Docker en
-CPU gratuita (la API devuelve `402 Payment Required`). Por eso la demo pública usa
-Streamlit Community Cloud, que es gratuito y acepta Streamlit como interfaz.
-
 1. Entra en https://share.streamlit.io e inicia sesión con GitHub.
 2. **New app** → repositorio `masusforguez/aurora-tech-asistente`, rama `main`,
    archivo principal `streamlit_app.py`.
@@ -160,26 +142,9 @@ Streamlit Community Cloud, que es gratuito y acepta Streamlit como interfaz.
 Streamlit Cloud instala `requirements.txt` y ejecuta `streamlit_app.py`. La app copia los
 secrets a variables de entorno antes de cargar `agent/config.py`.
 
-## Alternativa: Hugging Face Spaces (requiere PRO)
-
-> La cuenta gratuita de Hugging Face ya no permite crear Spaces de Gradio o Docker en
-> CPU gratuita; la API responde `402`. El script sigue disponible para cuentas con PRO.
-
-El script `scripts/deploy_hf.py` automatiza el despliegue:
-
-1. Crea un token **Write** en Hugging Face y guárdalo en `.hf_token`.
-2. Ejecuta `python scripts/deploy_hf.py`.
-3. El script crea el Space público, configura los secrets de OpenRouter y Langfuse,
-   sube el proyecto y genera el `README.md` del Space con el frontmatter necesario
-   (el README de GitHub se mantiene limpio).
-4. Espera a que termine el build y muestra la URL.
-
-También puedes crear el Space a mano, pero entonces tendrás que añadir el frontmatter
-de Hugging Face al README del Space.
-
-> `MemorySaver` guarda las conversaciones en memoria del proceso. Al reiniciar el Space
-> se pierden los hilos abiertos; los registros de `data/` también son efímeros salvo que
-> se configure almacenamiento persistente. Es suficiente para la demostración.
+> `MemorySaver` guarda las conversaciones en memoria del proceso. En Streamlit Community
+> Cloud, los hilos y los ficheros locales pueden perderse al reiniciar o volver a desplegar
+> la app. Para datos duraderos se necesitaría almacenamiento persistente externo.
 
 ## Privacidad y límites
 
@@ -192,6 +157,6 @@ de Hugging Face al README del Space.
 ## Entrega
 
 - Repositorio con código y `docs/MEMORIA.md`.
-- Agente desplegado en Streamlit Community Cloud (o Space de Hugging Face con PRO).
+- Agente desplegado en Streamlit Community Cloud.
 - Vídeo corto siguiendo `docs/GUION_VIDEO.md`.
 - Enlace público a varias trazas de Langfuse.

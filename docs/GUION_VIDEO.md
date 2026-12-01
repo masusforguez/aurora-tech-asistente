@@ -10,7 +10,7 @@
    ```
 3. Arranca la interfaz y deja una pestaña con Langfuse abierta:
    ```bash
-   python app.py
+   streamlit run streamlit_app.py
    ```
 4. Ejecuta `python scripts/reset_demo.py` para empezar con identificadores `0001`.
 5. Ten a mano la pestaña **Trazas** de la interfaz y el proyecto de Langfuse.
@@ -167,17 +167,15 @@ Langfuse se activa añadiendo las claves al `.env`.
 **Pantalla:** README o diagrama de arquitectura de `docs/MEMORIA.md`.
 
 **Narración:** «El repositorio incluye la memoria con el uso del PLN, la arquitectura
-Mermaid, los límites y las trazas. Hugging Face exigía el plan PRO para Spaces de Gradio,
-así que la demo está desplegada en Streamlit Community Cloud, la alternativa gratuita, y
-las trazas públicas están en Langfuse. Gracias.»
+Mermaid, los límites y las trazas. La aplicación se despliega en Streamlit Community
+Cloud y las trazas se pueden consultar en Langfuse. Gracias.»
 
 ---
 
 ## Checklist de entrega
 
 - [ ] Repositorio con `README.md`, `docs/MEMORIA.md` y código.
-- [ ] App de Streamlit Community Cloud funcionando (secrets configurados), o Space de
-      Hugging Face con PRO.
+- [ ] App de Streamlit Community Cloud funcionando (secrets configurados).
 - [ ] Vídeo de 3 minutos con las escenas anteriores.
 - [ ] Enlaces públicos a 3–5 trazas de Langfuse (una consulta, una aprobación, un rechazo,
       una incidencia y un borrador).

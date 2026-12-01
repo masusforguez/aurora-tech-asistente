@@ -5,7 +5,7 @@
 **Autor:** proyecto individual  
 **Fecha:** curso 2026-2027  
 **Repositorio:** código de este proyecto  
-**Despliegue:** Space de Hugging Face (Gradio)  
+**Despliegue:** Streamlit Community Cloud
 **Observabilidad:** Langfuse Cloud
 
 ---
@@ -138,7 +138,7 @@ Decisiones reservadas explícitamente a personas:
 
 ```mermaid
 flowchart LR
-    U[Empleado] --> UI[Interfaz Gradio]
+    U[Empleado] --> UI[Interfaz Streamlit]
     UI --> A[DeepAgent<br/>Nemotron 3 Ultra free vía OpenRouter]
 
     A -->|buscar_documentos| R[RAG BM25<br/>data/docs]
@@ -158,7 +158,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor E as Empleado
-    participant UI as Gradio
+    participant UI as Streamlit
     participant AG as DeepAgent
     participant RAG as BM25
     participant HITL as Aprobación humana
@@ -182,8 +182,8 @@ sequenceDiagram
 
 ### 4.3 Componentes
 
-- **Interfaz Gradio (`app.py`):** chat, selector de empleado, tabla de acciones
-  pendientes, botones de aprobación/rechazo, pestaña de trazas y de documentos.
+- **Interfaz Streamlit (`streamlit_app.py`):** chat, selector de empleado, acciones
+  pendientes, aprobaciones, trazas y documentos.
 - **Agente (`agent/agent.py`):** crea el `DeepAgent`, configura el modelo, el
   *checkpointer*, las interrupciones y las trazas; expone `run_turn` y `resume_turn`.
 - **Herramientas (`agent/tools.py`):** seis funciones `@tool` con esquema tipado.
@@ -205,7 +205,7 @@ sequenceDiagram
 - **Framework:** **DeepAgents 0.7.43** sobre **LangGraph**. DeepAgents aporta el bucle de
   agente, el estado persistente y la integración de interrupciones; LangGraph aporta el
   `MemorySaver` y la reanudación con `Command`.
-- **Interfaz:** Gradio 6, preparada para Hugging Face Spaces.
+- **Interfaz:** Streamlit, compatible con ejecución local y Streamlit Community Cloud.
 
 ### 5.2 Herramientas
 
@@ -290,7 +290,8 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 - El prompt prohíbe revelar datos de otros empleados y pide derivar los casos sensibles.
 - No se deben introducir datos reales de clientes en la demo. Los documentos de ejemplo
   son ficticios.
-- Las claves viven en `.env` (ignorado por git) o en *secrets* del Space.
+- Las claves viven en `.env` (ignorado por git) o en los *secrets* de Streamlit Community
+  Cloud.
 
 ---
 
@@ -369,14 +370,8 @@ prompt y se ampliaría el corpus.
 
 ## 7. Despliegue
 
-La cuenta gratuita de Hugging Face ya no permite crear Spaces de Gradio o Docker en CPU
-gratuita: la API responde `402 Payment Required` y exige una suscripción PRO. Por eso la
-demo pública se despliega en **Streamlit Community Cloud**, que es gratuito y admite
-Streamlit como interfaz (la rúbrica acepta Gradio, Streamlit o similar).
-
-El diseño inicial incluía una interfaz Gradio y un Space de Hugging Face; se conservan
-`app.py` y `scripts/deploy_hf.py` para quien tenga PRO. La demo entregada usa
-`streamlit_app.py` en Streamlit Community Cloud.
+La aplicación se ejecuta localmente con Streamlit y se despliega en **Streamlit Community
+Cloud**, que ofrece alojamiento gratuito para aplicaciones Streamlit.
 
 1. Repositorio público en GitHub: `masusforguez/aurora-tech-asistente`.
 2. En https://share.streamlit.io, **New app** → repositorio, rama `main`, archivo
@@ -387,11 +382,9 @@ El diseño inicial incluía una interfaz Gradio y un Space de Hugging Face; se c
 5. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace de la app y de las
    trazas.
 
-El script `scripts/deploy_hf.py` sigue disponible para cuentas de Hugging Face con PRO:
-crea el Space, configura los secrets y genera el README con el frontmatter necesario.
-
 > Limitación de la demo: `MemorySaver` guarda los hilos en memoria y el sistema de
-> ficheros es efímero. Para producción se usaría un *checkpointer* persistente
+> ficheros de Streamlit Community Cloud puede ser efímero. Para producción se usaría un
+> *checkpointer* persistente
 > (Postgres/Redis) y un almacén de ficheros externo.
 
 ---
@@ -404,7 +397,8 @@ crea el Space, configura los secrets y genera el README con el frontmatter neces
    control de acceso por rol; cada empleado solo debería ver sus registros.
 3. **Sin conectores reales:** las acciones escriben en JSONL local. Mejora: integrar la API
    de RRHH y el sistema de tickets de IT, manteniendo la aprobación humana.
-4. **Persistencia:** `MemorySaver` y el sistema de ficheros del Space no son duraderos.
+4. **Persistencia:** `MemorySaver` y el sistema de ficheros de Streamlit Community Cloud
+   no son duraderos.
 5. **Evaluación automática:** añadir *scores* en Langfuse (fidelidad, utilidad) y un
    evaluador LLM-as-judge, o el bucle de verificación de la Opción B.
 6. **Inyección de prompt:** los documentos son internos y de confianza; si se ingieren
@@ -434,6 +428,5 @@ ingenuo es que **pide permiso** antes de hacerlo y deja **trazas** de todo el pr
 - Langfuse, *LangChain & LangGraph* — https://langfuse.com/integrations/frameworks/langchain
 - Langfuse, *LangChain DeepAgents* — https://langfuse.com/integrations/frameworks/langchain-deepagents
 - Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* (2009).
-- Gradio — https://www.gradio.app/docs
-- Hugging Face Spaces — https://huggingface.co/docs/hub/spaces
+- Streamlit — https://docs.streamlit.io/
 - Reglamento (UE) 2016/679 (RGPD) y LOPDGDD 3/2018.

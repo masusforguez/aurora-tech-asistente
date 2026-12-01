@@ -19,12 +19,12 @@ if not exist ".env" (
 
 echo ============================================================
 echo  Aurora Tech - Asistente interno
-echo  Se abrira http://127.0.0.1:7860 en el navegador.
+echo  Se abrira http://localhost:8501 en el navegador.
 echo  Deja esta ventana abierta mientras uses la aplicacion.
 echo ============================================================
 echo.
 
-.venv\Scripts\python.exe app.py
+.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 
 echo.
 echo El servidor se ha detenido.
