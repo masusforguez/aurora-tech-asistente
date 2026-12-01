@@ -113,7 +113,10 @@ scripts/               check_setup.py, demo_cli.py y reset_demo.py
 tests/                 Tests offline de RAG, almacén, herramientas, HITL e interfaz
 docs/MEMORIA.md        Documento de la asignatura (PLN, arquitectura, límites)
 docs/GUION_VIDEO.md    Guion escena a escena
+docs/diagrama-arquitectura.html  Diagrama de arquitectura accesible
 ```
+
+Diagrama: [Arquitectura de Aurora Tech](docs/diagrama-arquitectura.html).
 
 ## Cómo funciona, en una frase
 
