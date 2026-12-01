@@ -94,6 +94,23 @@ def _fallback(result) -> str:
     return "No he podido generar una respuesta. Inténtalo de nuevo."
 
 
+def _assistant_response(result) -> tuple[str, list[dict]]:
+    pending = [action.to_dict() for action in result.pending]
+    answer = result.answer.strip()
+    if pending:
+        answer = answer or (
+            "He preparado una propuesta. No se registrará hasta que la revises "
+            "y decidas si la apruebas."
+        )
+        answer += (
+            "\n\n**Propuesta pendiente de aprobación (todavía no registrada):**\n\n"
+            f"{_pending_markdown(pending)}"
+        )
+    else:
+        answer = answer or _fallback(result)
+    return answer, pending
+
+
 def _decide(decision: str) -> None:
     pending = st.session_state.pending
     if not pending:
@@ -130,11 +147,9 @@ def _decide(decision: str) -> None:
             st.session_state.empleado,
             decision_label=decision,
         )
-        answer = result.answer or _fallback(result)
-        if result.pending:
-            answer += "\n\nHay más acciones pendientes. Revísalas abajo."
+        answer, pending = _assistant_response(result)
         _append("assistant", answer + _trace_suffix(result))
-        st.session_state.pending = [p.to_dict() for p in result.pending]
+        st.session_state.pending = pending
     except Exception as exc:  # noqa: BLE001
         _append("assistant", f"**Error:** {exc}")
     st.rerun()
@@ -161,9 +176,9 @@ def _run_message(message: str) -> None:
         result = agent.run_turn(
             st.session_state.thread_id, message, st.session_state.empleado
         )
-        answer = result.answer or _fallback(result)
+        answer, pending = _assistant_response(result)
         _append("assistant", answer + _trace_suffix(result))
-        st.session_state.pending = [p.to_dict() for p in result.pending]
+        st.session_state.pending = pending
     except Exception as exc:  # noqa: BLE001
         _append("assistant", f"**Error:** {exc}")
 
@@ -435,12 +450,25 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
+has_pending_reply = any(
+    message.get("role") == "assistant"
+    and "Propuesta pendiente de aprobación" in message.get("content", "")
+    for message in st.session_state.messages
+)
+if st.session_state.pending and not has_pending_reply:
+    with st.chat_message("assistant"):
+        st.markdown(
+            "He preparado una propuesta. No se registrará hasta que la revises y "
+            "decidas si la apruebas.\n\n"
+            "**Propuesta pendiente de aprobación (todavía no registrada):**\n\n"
+            + _pending_markdown(st.session_state.pending)
+        )
+
 if st.session_state.pending:
     st.warning(
         "Hay acciones pendientes. No se registrará nada hasta que las revises y "
         "apruebes."
     )
-    st.markdown(_pending_markdown(st.session_state.pending))
     col_ok, col_no = st.columns(2)
     if col_ok.button("Aprobar todo", type="primary", use_container_width=True):
         _decide("approve")
