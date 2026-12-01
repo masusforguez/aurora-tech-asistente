@@ -4,6 +4,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 from agent import agent as agent_module
+from agent import config, rag as rag_module, store
 from agent import tracing as tracing_module
 from agent.agent import PendingAction, TurnResult
 
@@ -137,3 +138,76 @@ def test_recupera_sesion_antigua_por_traza_local_reciente(monkeypatch):
 
     assert not list(at.exception)
     assert any("Consulta la política de gastos." in item.value for item in at.markdown)
+
+
+def test_chat_muestra_estado_actualizado_tras_revision_de_rrhh(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "REGISTRY_DIR", tmp_path / "registro")
+    monkeypatch.setattr(config, "DRAFTS_DIR", tmp_path / "borradores")
+    monkeypatch.setattr(config, "BASE_DIR", tmp_path)
+    monkeypatch.setattr(rag_module, "documents_as_markdown", lambda: "")
+    request = store.create_solicitud(
+        tipo="vacaciones",
+        empleado="Ana García",
+        resumen="Un día de vacaciones",
+        detalles="Pendiente de validación en el momento del envío.",
+    )
+    at = AppTest.from_file(ROOT / "pages" / "1_Clientes.py", default_timeout=60)
+    at.session_state["empleado"] = "Ana García"
+    at.session_state["messages"] = [
+        {
+            "role": "assistant",
+            "content": (
+                f"Solicitud {request['id']}. Pendiente de revisión de RRHH."
+            ),
+        }
+    ]
+    at.run()
+    assert not any("Actualización de estado" in item.value for item in at.markdown)
+
+    store.review_solicitud(
+        request["id"],
+        estado="aprobada",
+        revisada_por="Revisor de prueba",
+    )
+    at.run()
+
+    updates = [
+        item.value for item in at.markdown if "Actualización de estado" in item.value
+    ]
+    assert not list(at.exception)
+    assert len(updates) == 1
+    assert request["id"] in updates[0]
+    assert "aprobada" in updates[0]
+    assert "no confirma el saldo" in updates[0]
+
+    at.run()
+    assert sum(
+        "Actualización de estado" in item.value for item in at.markdown
+    ) == 1
+
+
+def test_chat_no_muestra_estado_de_solicitud_de_otro_empleado(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "REGISTRY_DIR", tmp_path / "registro")
+    monkeypatch.setattr(config, "DRAFTS_DIR", tmp_path / "borradores")
+    monkeypatch.setattr(config, "BASE_DIR", tmp_path)
+    monkeypatch.setattr(rag_module, "documents_as_markdown", lambda: "")
+    request = store.create_solicitud(
+        tipo="vacaciones",
+        empleado="Luis Pérez",
+        resumen="Un día de vacaciones",
+    )
+    store.review_solicitud(
+        request["id"],
+        estado="aprobada",
+        revisada_por="Revisor de prueba",
+    )
+
+    at = AppTest.from_file(ROOT / "pages" / "1_Clientes.py", default_timeout=60)
+    at.session_state["empleado"] = "Ana García"
+    at.session_state["messages"] = [
+        {"role": "assistant", "content": f"Solicitud {request['id']}."}
+    ]
+    at.run()
+
+    assert not list(at.exception)
+    assert not any("Actualización de estado" in item.value for item in at.markdown)

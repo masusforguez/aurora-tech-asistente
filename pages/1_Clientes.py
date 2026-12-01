@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-import os
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 
 import streamlit as st
 
-from agent import agent, config, rag, tracing  # noqa: E402
+from agent import agent, config, rag, store, tracing  # noqa: E402
+
+_REQUEST_ID_PATTERN = re.compile(r"\bSOL-\d{4}-\d{4}\b", re.IGNORECASE)
+_PENDING_REQUEST_STATES = {"registrada", "pendiente_revision"}
+_REVIEWED_REQUEST_STATES = {"aprobada", "rechazada"}
 
 EXAMPLES = [
     "¿Cuántos días de vacaciones me corresponden y con cuánta antelación debo pedirlas?",
@@ -112,6 +116,40 @@ def _recover_unrendered_turn() -> None:
     )
     st.session_state.pending = []
     st.session_state.pending_turn = None
+
+
+def _sync_reviewed_solicitudes() -> None:
+    reported = st.session_state.setdefault("solicitud_statuses", {})
+    references = {
+        reference.upper()
+        for message in st.session_state.messages
+        for reference in _REQUEST_ID_PATTERN.findall(str(message.get("content", "")))
+    }
+
+    for reference in sorted(references):
+        record = store.get_record(reference)
+        if (
+            record is None
+            or record.get("tipo") != "solicitud"
+            or record.get("empleado") != st.session_state.empleado
+        ):
+            continue
+
+        status = record.get("estado")
+        if status in _PENDING_REQUEST_STATES:
+            reported[reference] = status
+            continue
+        if status not in _REVIEWED_REQUEST_STATES or reported.get(reference) == status:
+            continue
+
+        _append(
+            "assistant",
+            f"**Actualización de estado:** la solicitud `{reference}` figura como "
+            f"**{status}** en el área RRHH. La respuesta inicial se generó antes "
+            "de esta revisión; el registro no confirma el saldo de vacaciones ni "
+            "otras validaciones externas.",
+        )
+        reported[reference] = status
 
 
 def _pending_markdown(pending: list[dict]) -> str:
@@ -242,6 +280,7 @@ def _run_message(message: str) -> None:
 
 _init_state()
 _recover_unrendered_turn()
+_sync_reviewed_solicitudes()
 
 st.markdown(
     """

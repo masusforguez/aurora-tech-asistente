@@ -176,7 +176,8 @@ st.write(f"**Fecha de envío:** {record.get('creada_en', '—')}")
 st.write(f"**Estado:** {_STATUS_LABELS.get(record.get('estado', ''), record.get('estado', '—'))}")
 st.write("**Resumen**")
 st.text(record.get("resumen", ""))
-st.write("**Detalles**")
+st.write("**Detalle original de la solicitud**")
+st.caption("La decisión vigente aparece en el estado; este texto se conserva desde el envío.")
 st.text(record.get("detalles", ""))
 
 if store.is_solicitud_pending(record):

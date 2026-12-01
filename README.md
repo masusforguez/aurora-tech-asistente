@@ -85,7 +85,8 @@ pytest -q
 La aplicación tiene dos áreas accesibles desde la navegación lateral:
 
 - **Área clientes** (`pages/1_Clientes.py`): chat con accesos directos a consultas
-  frecuentes en la pantalla inicial.
+  frecuentes en la pantalla inicial. Si una solicitud de la conversación se aprueba
+  o rechaza en RRHH, al volver a esta área se añade una actualización con el estado vigente.
 - **Acciones pendientes**: detalles y botones **Aprobar todo** y **Rechazar todo** en
   la conversación, visibles también en móvil.
 - **Trazas**: últimos turnos, herramientas usadas, `trace_id` y enlace a Langfuse.
