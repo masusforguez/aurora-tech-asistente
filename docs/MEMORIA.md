@@ -136,7 +136,7 @@ Decisiones reservadas explícitamente a personas:
 
 ### 4.1 Vista general
 
-[Diagrama de arquitectura de Aurora Tech](diagrama-arquitectura.html) (HTML autónomo, adaptable y accesible).
+[Diagrama de arquitectura de Aurora Tech](arquitectura/diagrama-arquitectura.html) (HTML autónomo, adaptable y accesible).
 
 ```mermaid
 flowchart LR

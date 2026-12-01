@@ -15,6 +15,8 @@ _LOCK = threading.Lock()
 _SOLICITUDES = "solicitudes.jsonl"
 _INCIDENCIAS = "incidencias.jsonl"
 _CORREOS = "correos.jsonl"
+_PENDING_REVIEW_STATES = {"registrada", "pendiente_revision"}
+_REVIEW_STATES = {"aprobada", "rechazada"}
 
 
 def _ensure_dirs() -> None:
@@ -70,7 +72,7 @@ def create_solicitud(
         "id": record_id,
         "tipo": "solicitud",
         "subtipo": tipo,
-        "estado": "registrada",
+        "estado": "pendiente_revision",
         "empleado": empleado,
         "resumen": resumen,
         "detalles": _format_detalles(detalles),
@@ -83,10 +85,10 @@ def create_solicitud(
         f"- **Empleado:** {empleado}\n"
         f"- **Resumen:** {resumen}\n"
         f"- **Fecha:** {record['creada_en']}\n"
-        f"- **Estado:** registrada\n\n"
+        f"- **Estado:** pendiente de revisión de RR. HH.\n\n"
         f"## Detalles\n\n{_format_detalles(detalles)}\n\n"
         "## Siguiente paso\n\n"
-        "People Ops revisará la solicitud y responderá en un máximo de 5 días laborables.\n"
+        "RR. HH. revisará la solicitud y responderá en un máximo de 5 días laborables.\n"
     )
     record["fichero"] = _write_draft(record_id, draft)
     _append_jsonl(path, record)
@@ -188,6 +190,75 @@ def get_record(referencia: str) -> dict[str, Any] | None:
         if str(record.get("id", "")).upper() == ref:
             return record
     return None
+
+
+def list_solicitudes() -> list[dict[str, Any]]:
+    solicitudes = [
+        record for record in _iter_records() if record.get("tipo") == "solicitud"
+    ]
+    solicitudes.sort(key=lambda record: record.get("creada_en", ""), reverse=True)
+    return solicitudes
+
+
+def is_solicitud_pending(record: dict[str, Any]) -> bool:
+    return (
+        record.get("tipo") == "solicitud"
+        and record.get("estado") in _PENDING_REVIEW_STATES
+    )
+
+
+def review_solicitud(
+    referencia: str,
+    estado: str,
+    revisada_por: str,
+    comentario: str = "",
+) -> dict[str, Any] | None:
+    ref = referencia.strip().upper()
+    reviewer = revisada_por.strip()
+    if estado not in _REVIEW_STATES:
+        raise ValueError("El estado debe ser 'aprobada' o 'rechazada'.")
+    if not reviewer:
+        raise ValueError("Indica quién revisa la solicitud.")
+
+    path = config.REGISTRY_DIR / _SOLICITUDES
+    if not path.exists():
+        return None
+
+    with _LOCK:
+        records: list[dict[str, Any]] = []
+        updated_record = None
+        with path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                if str(record.get("id", "")).upper() == ref:
+                    if not is_solicitud_pending(record):
+                        raise ValueError("La solicitud ya fue revisada.")
+                    record.update(
+                        {
+                            "estado": estado,
+                            "revisada_en": _now(),
+                            "revisada_por": reviewer,
+                            "comentario_revision": comentario.strip(),
+                        }
+                    )
+                    updated_record = record
+                records.append(record)
+
+        if updated_record is None:
+            return None
+
+        temp_path = path.with_suffix(path.suffix + ".tmp")
+        try:
+            with temp_path.open("w", encoding="utf-8") as fh:
+                for record in records:
+                    fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+            temp_path.replace(path)
+        finally:
+            if temp_path.exists():
+                temp_path.unlink()
+        return updated_record
 
 
 def recent_records(limit: int = 20) -> list[dict[str, Any]]:

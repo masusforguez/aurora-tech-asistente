@@ -35,6 +35,7 @@ LANGFUSE_BASE_URL = (
     or os.getenv("LANGFUSE_HOST", "").strip()
     or "https://cloud.langfuse.com"
 )
+HR_DASHBOARD_PASSWORD = os.getenv("HR_DASHBOARD_PASSWORD", "").strip()
 
 REQUIRE_HUMAN_APPROVAL = os.getenv("REQUIRE_HUMAN_APPROVAL", "true").lower() in {
     "1",

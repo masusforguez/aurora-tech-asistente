@@ -67,9 +67,9 @@ def preparar_solicitud(
         detalles=detalles,
     )
     return (
-        f"Solicitud registrada con el identificador {record['id']}. "
+        f"Solicitud enviada a revisión de RR. HH. con el identificador {record['id']}. "
         f"Borrador guardado en {record['fichero']}. "
-        "People Ops responderá en un máximo de 5 días laborables."
+        "RR. HH. responderá en un máximo de 5 días laborables."
     )
 
 

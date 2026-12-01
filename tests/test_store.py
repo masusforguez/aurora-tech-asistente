@@ -24,8 +24,9 @@ def test_crear_solicitud_genera_id_fichero_y_registro(almacen_temporal):
     )
 
     assert record["id"].startswith("SOL-")
-    assert record["estado"] == "registrada"
+    assert record["estado"] == "pendiente_revision"
     assert record["empleado"] == "Ana García"
+    assert store.is_solicitud_pending(record)
 
     draft = almacen_temporal / record["fichero"]
     assert draft.exists()
@@ -35,6 +36,59 @@ def test_crear_solicitud_genera_id_fichero_y_registro(almacen_temporal):
     lines = registry.read_text(encoding="utf-8").strip().splitlines()
     assert len(lines) == 1
     assert json.loads(lines[0])["id"] == record["id"]
+
+
+def test_rrhh_puede_aprobar_y_dejar_historial(almacen_temporal):
+    record = store.create_solicitud(
+        tipo="vacaciones",
+        empleado="Ana García",
+        resumen="Vacaciones el 4 de enero",
+    )
+
+    reviewed = store.review_solicitud(
+        record["id"],
+        estado="aprobada",
+        revisada_por="María de RRHH",
+        comentario="Aprobada según disponibilidad del equipo.",
+    )
+
+    assert reviewed is not None
+    assert reviewed["estado"] == "aprobada"
+    assert reviewed["revisada_por"] == "María de RRHH"
+    assert reviewed["comentario_revision"] == "Aprobada según disponibilidad del equipo."
+    assert reviewed["revisada_en"]
+    assert store.get_record(record["id"]) == reviewed
+    assert not store.is_solicitud_pending(reviewed)
+
+    with pytest.raises(ValueError, match="ya fue revisada"):
+        store.review_solicitud(
+            record["id"], "rechazada", "María de RRHH", "Cambio posterior"
+        )
+
+
+def test_solicitud_antigua_registrada_se_puede_revisar(almacen_temporal):
+    registry = almacen_temporal / "registro" / "solicitudes.jsonl"
+    registry.parent.mkdir(parents=True)
+    legacy = {
+        "id": "SOL-2026-0001",
+        "tipo": "solicitud",
+        "subtipo": "vacaciones",
+        "estado": "registrada",
+        "empleado": "Ana García",
+        "resumen": "Vacaciones el 4 de enero",
+        "detalles": "Solicitud legada",
+        "creada_en": "2026-12-01T17:58:22+00:00",
+    }
+    registry.write_text(json.dumps(legacy) + "\n", encoding="utf-8")
+
+    assert store.is_solicitud_pending(store.list_solicitudes()[0])
+    reviewed = store.review_solicitud(
+        legacy["id"], "rechazada", "María de RRHH", "No hay cobertura."
+    )
+
+    assert reviewed is not None
+    assert reviewed["estado"] == "rechazada"
+    assert reviewed["comentario_revision"] == "No hay cobertura."
 
 
 def test_consultar_estado_encuentra_la_incidencia(almacen_temporal):

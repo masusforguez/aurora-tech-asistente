@@ -91,6 +91,17 @@ La interfaz Streamlit (`streamlit_app.py`) incluye:
 - **Documentos**: índice de la documentación interna cargada en la barra lateral.
 - **Diagnóstico**: configuración del modelo y estado de Langfuse, plegados en la barra
   lateral para no distraer durante el uso normal.
+- **Bandeja de RR. HH.** (`pages/1_RRHH.py`): contadores y filtros para solicitudes
+  pendientes, aprobadas y rechazadas; muestra el detalle y el historial de revisión.
+  RR. HH. puede aprobar o rechazar y guardar quién revisó, la fecha y un comentario.
+  Las solicitudes nuevas quedan como `pendiente_revision`; los registros antiguos con
+  estado `registrada` siguen apareciendo como pendientes.
+
+La bandeja de RR. HH. queda bloqueada hasta configurar `HR_DASHBOARD_PASSWORD` en `.env`
+o en los secrets de Streamlit Cloud. Es una contraseña compartida; el nombre del revisor
+se guarda como etiqueta y no se verifica como identidad. Las solicitudes se guardan en
+JSONL local, por lo que Streamlit Community Cloud puede perderlas al reiniciar; para uso
+con datos reales hace falta autenticación individual y almacenamiento persistente externo.
 
 Las skills de Copilot del proyecto están en `.github/skills/`. Incluyen `antislop-ui` y
 `antislop-layoutmobile` de [anti-slop](https://github.com/miqdadbadjuber/anti-slop), y
@@ -103,23 +114,29 @@ aplicación desplegada. La dirección visual de la interfaz está documentada en
 ## Estructura
 
 ```
-streamlit_app.py       Interfaz Streamlit (local y Streamlit Community Cloud)
-agent/                 Configuración, RAG BM25, herramientas, agente y trazas
-data/docs/             8 documentos internos de Aurora Tech
-data/registro/         solicitudes.jsonl, incidencias.jsonl, correos.jsonl
-data/salidas/borradores/  Borradores Markdown generados
-data/trazas/           Registro local de trazas
-scripts/               check_setup.py, demo_cli.py y reset_demo.py
-tests/                 Tests offline de RAG, almacén, herramientas, HITL e interfaz
-docs/MEMORIA.md        Documento de la asignatura (PLN, arquitectura, límites)
-docs/GUION_VIDEO.md    Guion escena a escena
-docs/diagrama-arquitectura.html  Fuente HTML autónoma y accesible
-docs/diagrama-arquitectura.svg   Imagen del diagrama para el README
+.github/skills/        Skills para el trabajo de desarrollo
+.streamlit/            Configuración de Streamlit
+agent/                 Lógica del agente, configuración, RAG, herramientas y trazas
+data/docs/             Documentos internos de Aurora Tech
+data/registro/         Registros JSONL locales (solicitudes, incidencias y correos)
+data/salidas/          Borradores generados
+data/trazas/           Trazas locales
+docs/MEMORIA.md        Memoria del proyecto
+docs/GUION_VIDEO.md    Guion del vídeo de presentación
+docs/arquitectura/     Diagrama HTML autónomo y SVG
+pages/                 Páginas adicionales de Streamlit, incluida RR. HH.
+scripts/               Herramientas de comprobación, demo y reinicio
+tests/                 Pruebas offline de RAG, almacén, herramientas, HITL e interfaz
+streamlit_app.py       Entrada principal de Streamlit; debe permanecer en la raíz
+DESIGN.md              Guía visual leída por las skills de diseño
+requirements*.txt      Dependencias de ejecución y desarrollo
+run.bat                Arranque local en Windows
+.env.example           Plantilla de configuración; el .env real permanece local
 ```
 
-Diagrama: [Arquitectura de Aurora Tech](docs/diagrama-arquitectura.html).
+Diagrama: [Arquitectura de Aurora Tech](docs/arquitectura/diagrama-arquitectura.html).
 
-![Diagrama de arquitectura de Aurora Tech](docs/diagrama-arquitectura.svg)
+![Diagrama de arquitectura de Aurora Tech](docs/arquitectura/diagrama-arquitectura.svg)
 
 ## Cómo funciona, en una frase
 
@@ -150,6 +167,7 @@ en `docs/MEMORIA.md` (§6.4).
    LANGFUSE_PUBLIC_KEY = "pk-lf-..."
    LANGFUSE_SECRET_KEY = "sk-lf-..."
    LANGFUSE_BASE_URL = "https://cloud.langfuse.com"
+   HR_DASHBOARD_PASSWORD = "elige-una-contraseña-larga"
    ```
 4. Pulsa **Deploy** y espera al build.
 5. La URL será similar a `https://<usuario>-aurora-tech-asistente.streamlit.app`.
