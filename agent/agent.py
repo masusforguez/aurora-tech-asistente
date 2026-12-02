@@ -216,7 +216,7 @@ def _build_turn_result(
     tools_used = _collect_tools(result)
     trace_id = tracing.last_trace_id()
     url = tracing.trace_url(trace_id)
-    tracing.flush()
+    tracing.flush_async()
 
     tracing.log_trace(
         {

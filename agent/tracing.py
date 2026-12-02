@@ -93,6 +93,17 @@ def flush() -> None:
         pass
 
 
+def flush_async() -> None:
+    """Envía las trazas en segundo plano para no retrasar la respuesta."""
+    if not is_enabled():
+        return
+
+    def _worker() -> None:
+        flush()
+
+    threading.Thread(target=_worker, name="langfuse-flush", daemon=True).start()
+
+
 def auth_check() -> bool | None:
     """Comprueba credenciales de Langfuse. Devuelve None si no está configurado."""
     _init_langfuse()
