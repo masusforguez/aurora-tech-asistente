@@ -340,7 +340,7 @@ rechaza, y la edición puede añadirse sin tocar el agente.
   resultados.
 - **Almacén:** identificadores, JSONL, borradores, consulta de estado y secuencia.
 - **Herramientas:** citas, registro, consulta y borrador.
-- **HITL con modelo guionizado:** el agente usa `buscar_documentos`; una acción sensible
+- **HITL con modelo de prueba:** el agente usa `buscar_documentos`; una acción sensible
   no se ejecuta antes de aprobar; el rechazo no escribe nada.
 - **Interfaz:** render de Streamlit, acciones pendientes, recuperación de respuesta no
   mostrada y actualización de estado de solicitudes.

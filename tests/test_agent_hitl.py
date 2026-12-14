@@ -1,6 +1,6 @@
 """Prueba offline del bucle del agente y de la aprobación humana.
 
-Usa un modelo guionizado para no depender de OpenRouter. Se apoya en las mismas
+Usa un modelo de prueba con respuestas fijas para no depender de OpenRouter. Se apoya en las mismas
 piezas que la aplicación: deepagents, interrupt_on, MemorySaver y tools.
 """
 
