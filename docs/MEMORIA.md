@@ -288,7 +288,8 @@ rechaza, y la edición puede añadirse sin tocar el agente.
   qué argumentos, dónde se interrumpió y qué decisión tomó la persona.
 - La aprobación se reanuda en una segunda invocación con el mismo `thread_id` y el mismo
   `session_id`, de modo que Langfuse agrupa la consulta y la reanudación en la misma
-  sesión. Para la entrega, se comparte cada traza con la opción *Share* de Langfuse.
+  sesión. Para la entrega, se comparte cada traza desde el menú **⋯** del detalle de la
+  traza, opción **Make Public** (después, **Copy share link**).
 
 ### 5.7 Seguridad y privacidad
 
@@ -365,7 +366,8 @@ y siguen disponibles en el proyecto de Langfuse; se conservan como registro hist
 
 La URL de cada traza es
 `https://cloud.langfuse.com/project/cmx3o0e3o01o9ad0gtip3z4pa/traces/<trace_id>`.
-Para la entrega hay que pulsar **Share** en cada traza y usar el enlace público.
+Para la entrega hay que abrir cada traza y usar el menú **⋯** → **Make Public**; el enlace
+queda copiado y, al reabrir el menú, aparece **Copy share link**.
 `python scripts/reset_demo.py` limpia los registros, borradores y trazas locales; las
 trazas de Langfuse no se tocan.
 

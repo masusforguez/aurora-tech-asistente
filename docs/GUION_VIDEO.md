@@ -153,7 +153,8 @@ lo envíe desde su correo. Esta es la frontera entre asistir y actuar.»
 - En Langfuse: la traza con la llamada al modelo, `buscar_documentos`, la interrupción
   (HITL) y la reanudación tras la aprobación.
 - Los metadatos: `session_id`, `user_id` (empleado) y tags `aurora-tech`.
-- Pulsa **Share** en la traza para obtener el enlace público que se entrega.
+- En el menú **⋯** de la traza, pulsa **Make Public** para obtener el enlace público que se
+  entrega (después aparece **Copy share link**).
 
 **Narración:** «Cada turno queda trazado. Así podemos ver qué documento se recuperó, qué
 herramienta se propuso, dónde intervino la persona y cuánto costó.»
