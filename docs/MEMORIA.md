@@ -349,7 +349,8 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 ### 6.4 Validación en vivo
 
 Las siguientes trazas se generaron en una validación anterior de la demo con claves reales
-y siguen disponibles en el proyecto de Langfuse; se conservan como registro histórico.
+y están disponibles públicamente en el proyecto de Langfuse; se conservan como registro
+histórico.
 
 | Flujo | Resultado | Trace ID |
 |---|---|---|
@@ -366,8 +367,9 @@ y siguen disponibles en el proyecto de Langfuse; se conservan como registro hist
 
 La URL de cada traza es
 `https://cloud.langfuse.com/project/cmx3o0e3o01o9ad0gtip3z4pa/traces/<trace_id>`.
-Para la entrega hay que abrir cada traza y usar el menú **⋯** → **Make Public**; el enlace
-queda copiado y, al reabrir el menú, aparece **Copy share link**.
+Las diez están publicadas con **Make Public**, así que el enlace se abre sin iniciar sesión.
+Para publicar o retirar una traza: menú **⋯** → **Make Public** / **Unshare** (o
+**Copy share link** si ya es pública).
 `python scripts/reset_demo.py` limpia los registros, borradores y trazas locales; las
 trazas de Langfuse no se tocan.
 

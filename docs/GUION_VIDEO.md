@@ -179,8 +179,8 @@ trazas se pueden consultar en Langfuse. Gracias.»
 - [ ] Repositorio con `README.md`, `docs/MEMORIA.md` y código.
 - [ ] Instrucciones para ejecutar la app en local verificadas (`streamlit run streamlit_app.py`).
 - [ ] Vídeo de 3 minutos con las escenas anteriores.
-- [ ] Enlaces públicos a 3–5 trazas de Langfuse (una consulta, una aprobación, un rechazo,
-      una incidencia y un borrador).
+- [x] Enlaces públicos a 3–5 trazas de Langfuse (las 10 trazas de `docs/MEMORIA.md` §6.4
+      están publicadas).
 - [ ] `pytest -q` en verde.
 - [ ] `python scripts/check_setup.py` sin fallos (salvo Langfuse si no se usa).
 
