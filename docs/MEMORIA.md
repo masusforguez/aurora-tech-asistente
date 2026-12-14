@@ -394,7 +394,7 @@ El proyecto se ejecuta en local con Streamlit; no requiere despliegue en la nube
 4. Comprobar el entorno con `python scripts/check_setup.py` y `pytest -q`.
 5. Arrancar con `streamlit run streamlit_app.py` (http://localhost:8501). En Windows,
    `run.bat`.
-6. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace de varias trazas.
+6. Grabar el vídeo y publicar el enlace de varias trazas.
 
 > Limitación de la demo: `MemorySaver` guarda los hilos en memoria del proceso y los
 > registros en JSONL local. Para producción se usaría un *checkpointer* persistente

@@ -123,7 +123,6 @@ data/registro/         Registros JSONL locales (solicitudes, incidencias y corre
 data/salidas/          Borradores generados
 data/trazas/           Trazas locales
 docs/MEMORIA.md        Memoria del proyecto
-docs/GUION_VIDEO.md    Guion del vídeo de presentación
 docs/arquitectura/     Diagrama HTML autónomo y SVG
 pages/                 Áreas de Streamlit: clientes y RRHH
 scripts/               Herramientas de comprobación, demo y reinicio
@@ -198,5 +197,5 @@ El proyecto se ejecuta en local; no requiere despliegue en la nube. Pasos desde 
 
 - Repositorio con código y `docs/MEMORIA.md`.
 - Instrucciones para ejecutarlo en local (ver **Cómo probarlo en local**).
-- Vídeo corto siguiendo `docs/GUION_VIDEO.md`.
+- Vídeo corto del funcionamiento.
 - Enlace público a varias trazas de Langfuse (ver `docs/MEMORIA.md` §6.4).
