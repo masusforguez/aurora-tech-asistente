@@ -61,7 +61,7 @@ def _build_model():
         base_url=config.OPENROUTER_BASE_URL,
         temperature=0,
         max_retries=0,
-        timeout=30,
+        timeout=60,
         default_headers=headers,
     )
 
@@ -107,14 +107,14 @@ def _invoke(agent_obj, payload, cfg: dict[str, Any]):
             raise RuntimeError(
                 "OpenRouter no tiene créditos para el modelo configurado. Usa un "
                 "modelo gratuito con tool calling "
-                "(OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free) o añade "
+                "(OPENROUTER_MODEL=meta/muse-ember-1.1:free) o añade "
                 "créditos en https://openrouter.ai/settings/credits."
             ) from exc
         if "Error code: 429" in text or "rate-limited" in text:
             raise RuntimeError(
                 "El modelo está limitado temporalmente (429). Reintenta en unos "
                 "segundos o cambia a otra alternativa gratuita "
-                "(OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free)."
+                "(OPENROUTER_MODEL=meta/muse-ember-1.1:free)."
             ) from exc
         raise
 

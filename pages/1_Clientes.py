@@ -20,7 +20,7 @@ EXAMPLES = [
     "Mi portátil no arranca, registra una incidencia de prioridad alta.",
     "¿Cómo se reembolsan los gastos de un viaje de trabajo?",
     "Consulta el estado de la última incidencia registrada.",
-    "Redacta un correo a mi responsable pidiendo teletrabajo los martes.",
+    "Redacta un correo a mi responsable (responsable@auroratech.local) pidiendo teletrabajo los martes.",
 ]
 
 SUGGESTIONS = [

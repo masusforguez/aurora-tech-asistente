@@ -5,7 +5,7 @@
 **Autor:** proyecto individual  
 **Fecha:** curso 2026-2027  
 **Repositorio:** código de este proyecto  
-**Despliegue:** Streamlit Community Cloud
+**Despliegue:** ejecución local con `streamlit run streamlit_app.py`
 **Observabilidad:** Langfuse Cloud
 
 ---
@@ -141,7 +141,7 @@ Decisiones reservadas explícitamente a personas:
 ```mermaid
 flowchart LR
     U[Empleado] --> UI[Interfaz Streamlit]
-    UI --> A[DeepAgent<br/>DeepSeek V4.1 Flash 1017 vía OpenRouter]
+    UI --> A[DeepAgent<br/>modelo gratuito vía OpenRouter]
 
     A -->|buscar_documentos| R[RAG BM25<br/>data/docs]
     A -->|listar_documentos| R
@@ -199,18 +199,20 @@ sequenceDiagram
 
 ### 5.1 Modelo y framework
 
-- **Modelo:** la configuración actual usa `deepseek/deepseek-v4.1-flash-1017`. Se verificó
-  su acceso con la clave actual de OpenRouter, una llamada de herramienta sintética en
-  1,3 s y una consulta integrada con RAG en 9,88 s, con citas y uso de herramientas. La
-  consulta fue más completa que la prueba anterior con Nemotron, aunque la latencia fue
-  similar (9,63 s), no menor. En el catálogo consultado, la tarifa era $0.02/1M tokens de
-  entrada y $0.20/1M de salida; puede cambiar. `baidu/ernie-5.5-flash-preview:free` queda
-  como alternativa gratuita con *tool calling*. Temperatura 0, timeout de 30 s y sin
-  reintentos automáticos para mostrar pronto los errores del proveedor.
+- **Modelo:** la configuración actual usa `meta/muse-ember-1.1:free`, un modelo gratuito
+  con *tool calling* de OpenRouter. Se verificó su acceso con la clave del proyecto: una
+  llamada directa tarda entre 1 y 2 s y un turno completo con RAG entre 3 s y 25 s según
+  la petición (los modelos gratuitos tienen latencia variable y pueden devolver 429
+  puntuales).
+  `recursive/flint-v1.1:free` es otra alternativa gratuita y `openai/gpt-4o-mini` una de
+  pago más rápida. Los modelos `:free` cambian de nombre a menudo: si el `check_setup.py`
+  devuelve 404, hay que elegir otro con `tools` en `supported_parameters`. Temperatura 0,
+  timeout de 60 s y sin reintentos automáticos para mostrar pronto los errores del
+  proveedor.
 - **Framework:** **DeepAgents 0.7.43** sobre **LangGraph**. DeepAgents aporta el bucle de
   agente, el estado persistente y la integración de interrupciones; LangGraph aporta el
   `MemorySaver` y la reanudación con `Command`.
-- **Interfaz:** Streamlit, compatible con ejecución local y Streamlit Community Cloud.
+- **Interfaz:** Streamlit, ejecutada en local.
 
 ### 5.2 Herramientas
 
@@ -277,7 +279,8 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 
 - **Langfuse:** se pasa `CallbackHandler` en `config["callbacks"]`; cada turno incluye
   `session_id` (el `thread_id`), `user_id` (empleado) y las etiquetas `aurora-tech`,
-  `asistente-interno` y `demo`. Se hace `flush()` al terminar el turno.
+  `asistente-interno` y `demo`. El envío de la traza se lanza en segundo plano al terminar
+  el turno, de modo que no se espera a la subida antes de mostrar la respuesta.
 - **Respaldo local:** si no hay claves, cada turno se guarda en
   `data/trazas/trazas.jsonl` con mensaje, respuesta, herramientas, acciones pendientes y
   `trace_id`. La pestaña **Trazas** muestra los últimos 20.
@@ -295,8 +298,7 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 - El prompt prohíbe revelar datos de otros empleados y pide derivar los casos sensibles.
 - No se deben introducir datos reales de clientes en la demo. Los documentos de ejemplo
   son ficticios.
-- Las claves viven en `.env` (ignorado por git) o en los *secrets* de Streamlit Community
-  Cloud.
+- Las claves viven en `.env` (ignorado por git).
 
 ---
 
@@ -323,14 +325,15 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 4. **Acción de IT:** «Mi portátil no arranca, prioridad alta» → `registrar_incidencia_ti`
    pendiente; aprobar → `INC-…` con SLA de 8 horas laborables.
 5. **Consulta de estado:** «Consulta el estado de `INC-…`» → estado `abierta`.
-6. **Borrador:** «Redacta un correo pidiendo teletrabajo los martes» → `MAIL-…` pendiente;
-   aprobar → borrador `.md`, sin envío.
+6. **Borrador:** «Redacta un correo a mi responsable (responsable@auroratech.local)
+   pidiendo teletrabajo los martes» → `MAIL-…` pendiente; aprobar → borrador `.md`, sin
+   envío. Sin la dirección, el agente la pide antes de redactar.
 7. **Caso sin documentación:** «¿Cuál es la política de coches de empresa?» → el agente
    dice que no está documentado y deriva a People Ops.
 
 ### 6.3 Pruebas automáticas
 
-`pytest -q` ejecuta 26 pruebas sin necesidad de clave de API:
+`pytest -q` ejecuta 36 pruebas sin necesidad de clave de API:
 
 - **RAG:** recuperación de vacaciones, IT y viajes; documentos vacíos; consultas sin
   resultados.
@@ -338,12 +341,14 @@ rechaza, y la edición puede añadirse sin tocar el agente.
 - **Herramientas:** citas, registro, consulta y borrador.
 - **HITL con modelo guionizado:** el agente usa `buscar_documentos`; una acción sensible
   no se ejecuta antes de aprobar; el rechazo no escribe nada.
+- **Interfaz:** render de Streamlit, acciones pendientes, recuperación de respuesta no
+  mostrada y actualización de estado de solicitudes.
+- **Bandeja de RR. HH.:** revisión de solicitudes y cálculo de contadores.
 
 ### 6.4 Validación en vivo
 
-Las siguientes trazas se generaron durante la validación anterior de la demo con Nemotron
-gratuito y claves reales; se conservan como registro histórico.
-Resultados y trazas generadas (proyecto de Langfuse del autor):
+Las siguientes trazas se generaron en una validación anterior de la demo con claves reales
+y siguen disponibles en el proyecto de Langfuse; se conservan como registro histórico.
 
 | Flujo | Resultado | Trace ID |
 |---|---|---|
@@ -374,23 +379,21 @@ prompt y se ampliaría el corpus.
 
 ---
 
-## 7. Despliegue
+## 7. Ejecución local
 
-La aplicación se ejecuta localmente con Streamlit y se despliega en **Streamlit Community
-Cloud**, que ofrece alojamiento gratuito para aplicaciones Streamlit.
+El proyecto se ejecuta en local con Streamlit; no requiere despliegue en la nube.
 
 1. Repositorio público en GitHub: `masusforguez/aurora-tech-asistente`.
-2. En https://share.streamlit.io, **New app** → repositorio, rama `main`, archivo
-   `streamlit_app.py`, Python 3.12.
-3. En **Secrets**, pegar el TOML con `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, claves de
-   Langfuse y `LANGFUSE_BASE_URL`.
-4. **Deploy**; la URL queda como `https://<usuario>-aurora-tech-asistente.streamlit.app`.
-5. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace de la app y de las
-   trazas.
+2. Crear el entorno e instalar dependencias: `pip install -r requirements-dev.txt`.
+3. Copiar `.env.example` a `.env` y rellenar `OPENROUTER_API_KEY` (modelo gratuito por
+   defecto), las claves de Langfuse y `HR_DASHBOARD_PASSWORD`.
+4. Comprobar el entorno con `python scripts/check_setup.py` y `pytest -q`.
+5. Arrancar con `streamlit run streamlit_app.py` (http://localhost:8501). En Windows,
+   `run.bat`.
+6. Grabar el vídeo siguiendo `docs/GUION_VIDEO.md` y publicar el enlace de varias trazas.
 
-> Limitación de la demo: `MemorySaver` guarda los hilos en memoria y el sistema de
-> ficheros de Streamlit Community Cloud puede ser efímero. Para producción se usaría un
-> *checkpointer* persistente
+> Limitación de la demo: `MemorySaver` guarda los hilos en memoria del proceso y los
+> registros en JSONL local. Para producción se usaría un *checkpointer* persistente
 > (Postgres/Redis) y un almacén de ficheros externo.
 
 ---
@@ -403,8 +406,8 @@ Cloud**, que ofrece alojamiento gratuito para aplicaciones Streamlit.
    control de acceso por rol; cada empleado solo debería ver sus registros.
 3. **Sin conectores reales:** las acciones escriben en JSONL local. Mejora: integrar la API
    de RRHH y el sistema de tickets de IT, manteniendo la aprobación humana.
-4. **Persistencia:** `MemorySaver` y el sistema de ficheros de Streamlit Community Cloud
-   no son duraderos.
+4. **Persistencia:** `MemorySaver` y los registros JSONL locales no son duraderos entre
+   procesos.
 5. **Evaluación automática:** añadir *scores* en Langfuse (fidelidad, utilidad) y un
    evaluador LLM-as-judge, o el bucle de verificación de la Opción B.
 6. **Inyección de prompt:** los documentos son internos y de confianza; si se ingieren

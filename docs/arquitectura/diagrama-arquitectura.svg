@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aurora-architecture-title aurora-architecture-desc" id="diagrama-arquitectura-root">
         <title id="aurora-architecture-title">Arquitectura de Aurora Tech</title>
-        <desc id="aurora-architecture-desc">El chat envía consultas al agente, que recupera conocimiento con BM25, consulta DeepSeek y pasa las acciones de escritura por aprobación humana antes de guardarlas.</desc>
+        <desc id="aurora-architecture-desc">El chat envía consultas al agente, que recupera conocimiento con BM25, consulta un modelo de lenguaje mediante OpenRouter y pasa las acciones de escritura por aprobación humana antes de guardarlas.</desc>
         <defs>
       <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
       #diagrama-arquitectura-root { --paper: #111315;
@@ -138,7 +138,7 @@
             <rect x="484" y="410" width="184" height="72" rx="6" fill="#111c2a" stroke="#9aacc3" stroke-opacity="0.48"/>
             <rect x="496" y="418" width="28" height="13" rx="2" fill="none" stroke="#9aacc3" stroke-opacity="0.55"/>
             <text class="tag" x="510" y="427" text-anchor="middle">LLM</text>
-            <text class="node-name" x="576" y="452" text-anchor="middle">DeepSeek Flash</text>
+            <text class="node-name" x="576" y="452" text-anchor="middle">Modelo de lenguaje</text>
             <text class="node-detail" x="576" y="468" text-anchor="middle">OpenRouter · tool calling</text>
           </g>
           <g>

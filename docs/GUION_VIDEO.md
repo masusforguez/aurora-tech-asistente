@@ -15,9 +15,10 @@
 4. Ejecuta `python scripts/reset_demo.py` para empezar con identificadores `0001`.
 5. Ten a mano la pestaña **Trazas** de la interfaz y el proyecto de Langfuse.
 
-> La demo usa `deepseek/deepseek-v4.1-flash-1017`, probado con *tool calling* y RAG. Es un
-> modelo de pago por tokens; consulta la tarifa actual en OpenRouter. Si no tienes saldo,
-> usa `OPENROUTER_MODEL=baidu/ernie-5.5-flash-preview:free` en `.env`.
+> La demo usa `meta/muse-ember-1.1:free`, un modelo gratuito con *tool calling* probado con
+> RAG y con el flujo de aprobación humana. Los modelos `:free` pueden tener latencia
+> variable y devolver 429 puntuales; si ocurre, reintenta el turno. Si el nombre deja de
+> existir, elige otro modelo `:free` con herramientas en el catálogo de OpenRouter.
 
 > Si prefieres grabar sin navegador, usa `python scripts/demo_cli.py`. La interfaz es más
 > visual para la demo de aprobación.
@@ -128,7 +129,7 @@ porque no hay escritura.»
 **Prompt:**
 
 ```text
-Redacta un correo a mi responsable pidiendo teletrabajo los martes.
+Redacta un correo a mi responsable (responsable@auroratech.local) pidiendo teletrabajo los martes.
 ```
 
 **Qué debe pasar:**
@@ -167,15 +168,15 @@ Langfuse se activa añadiendo las claves al `.env`.
 **Pantalla:** README o diagrama de arquitectura de `docs/MEMORIA.md`.
 
 **Narración:** «El repositorio incluye la memoria con el uso del PLN, la arquitectura
-Mermaid, los límites y las trazas. La aplicación se despliega en Streamlit Community
-Cloud y las trazas se pueden consultar en Langfuse. Gracias.»
+Mermaid, los límites y las trazas. La aplicación se ejecuta en local con Streamlit y las
+trazas se pueden consultar en Langfuse. Gracias.»
 
 ---
 
 ## Checklist de entrega
 
 - [ ] Repositorio con `README.md`, `docs/MEMORIA.md` y código.
-- [ ] App de Streamlit Community Cloud funcionando (secrets configurados).
+- [ ] Instrucciones para ejecutar la app en local verificadas (`streamlit run streamlit_app.py`).
 - [ ] Vídeo de 3 minutos con las escenas anteriores.
 - [ ] Enlaces públicos a 3–5 trazas de Langfuse (una consulta, una aprobación, un rechazo,
       una incidencia y un borrador).
